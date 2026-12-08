@@ -10,7 +10,7 @@ Put these in `assets/img/`. Until a photo is there, the site shows a navy placeh
 |---|---|---|
 | `hero-cricket.jpg` | Home, center of the wagon wheel | Added (from the cricket photoshoot) |
 | `cricket-portrait.jpg` | Home "Off the field" and About cricket panel | Added |
-| `headshot.jpg` and `headshot-square.jpg` | About, Resume and Contact | Added (LinkedIn headshot) |
+| `headshot.jpg` and `headshot-square.jpg` | About, Resume and Contact | Added (professional headshot, navy suit) |
 | `cricket-action.jpg` | About cricket panel, second photo | Add an on-field action shot |
 | `street.jpg` | About, next to "The surprising part" | Add a street photo (landscape) |
 

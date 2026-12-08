@@ -154,7 +154,7 @@
     document.body.appendChild(ring); document.body.appendChild(dot);
     html.classList.add('has-cursor');
     var mx = -100, my = -100, rx = -100, ry = -100, started = false;
-    var darkZones = '.scorecard, .cta, .field-card--cricket, .tile, .site-footer, .writing .spine, .contact-card--primary, .btn:not(.btn--ghost):not(.btn--light), .nav-links a[aria-current="page"], .photo, .portrait';
+    var darkZones = '.scorecard, .cta, .field-card--cricket, .tile, .site-footer, .writing .spine, .contact-card--primary, .btn:not(.btn--ghost):not(.btn--light), .board, .photo, .portrait';
     var clickable = 'a, button, [role="button"], label, summary';
     document.addEventListener('mousemove', function (e) {
       mx = e.clientX; my = e.clientY;
