@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Sawan Pandita</title>
+  <meta name="claude:search" content="A personal portfolio website for a computational data science student, with pages for home, about, resume, projects, writing samples and contact. Navy, off-white and red design built around a cricket wagon-wheel illustration, with project cards that lead with one key number. Also called an e-portfolio or personal website.">
+  <meta name="description" content="Machine learning, research and engineering projects by Sawan Pandita.">
+  <meta name="author" content="Sawan Pandita">
+  <meta property="og:title" content="Projects | Sawan Pandita">
+  <meta property="og:description" content="Machine learning, research and engineering projects by Sawan Pandita.">
+  <meta name="theme-color" content="#0F2A55">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Sawan Pandita, back to the home page"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#C0322B"/><path d="M20 9c7 6 7 40 0 46M44 9c-7 6-7 40 0 46" fill="none" stroke="#FAF8F3" stroke-width="2.5" stroke-dasharray="3 3"/></svg><span>Sawan Pandita<small>Data Science · Penn State</small></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span>Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <img class="wheel-bg" src="assets/img/wagon-wheel.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h1>Things I've <em>built.</em></h1>
+        <p class="lead">Internship systems, research code and hackathon builds. Each card leads with one real number, says what the project shows about how I work, and links to the code or paper where I can share it.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
+          <button type="button" data-filter="research" aria-pressed="false">Research</button>
+          <button type="button" data-filter="eng" aria-pressed="false">Engineering</button>
+          <button type="button" data-filter="lead" aria-pressed="false">Leadership</button>
+          <button type="button" data-filter="progress" aria-pressed="false">In progress</button>
+        </div>
+        <p id="filter-status" class="small muted" aria-live="polite" style="margin-top:-1rem;margin-bottom:1.5rem">Showing 9 projects</p>
+
+        <div class="cards">
+          <article class="card" id="drift" data-cat="ml eng">
+            <div class="tile"><div class="big">40 → 1</div><div class="cap">behavioral signals → one client health score</div></div>
+            <div class="card-body">
+              <span class="tag">IBM co-op · Summer 2026</span>
+              <h3>Client Relationship Drift Detector</h3>
+              <p>Banks lose clients gradually, long before any single number crosses a threshold. I built the scoring pipeline: 40 signals, z-scored against 26-week baselines, with a 2σ test plus an 8-week trend test. A point-in-time replay harness kept future data from leaking into past scores.</p>
+              <p class="shows"><b>What it shows:</b> I keep generative AI out of the math. watsonx.ai only writes the briefing, and a validator rejects any number it makes up.</p>
+              <ul class="chips"><li>Python</li><li>FastAPI</li><li>watsonx.ai</li><li>watsonx.data</li><li>Helm</li><li>OpenShift</li><li>249 pytest tests</li></ul>
+              <div class="links"><p class="note">Code is IBM-internal; happy to walk through the design.</p></div>
+            </div>
+          </article>
+
+          <article class="card" id="securecode" data-cat="ml research">
+            <div class="tile tile--red"><div class="big">36.35% → 1.45%</div><div class="cap">security error rate, DeepSeek-Coder-1.3B</div></div>
+            <div class="card-body">
+              <span class="tag">Research · arXiv 2026 · 2nd author</span>
+              <h3>Secure code generation with RAG + multi-tool feedback</h3>
+              <p>One LLM writes code, then repairs it using feedback from GCC, CodeQL and KLEE symbolic execution, plus semantic retrieval of earlier fixes. Across 3,242 generated programs, vulnerabilities fell 96% for DeepSeek-Coder-1.3B.</p>
+              <p class="shows"><b>What it shows:</b> I can do research with a faculty-led team and report results precisely.</p>
+              <ul class="chips"><li>Python</li><li>RAG</li><li>CodeQL</li><li>KLEE</li><li>all-MiniLM-L6-v2</li></ul>
+              <div class="links"><a class="btn btn--small" href="https://arxiv.org/abs/2601.00509" target="_blank" rel="noopener">Paper on arXiv ↗</a></div>
+            </div>
+          </article>
+
+          <article class="card" id="ds340w" data-cat="ml research progress">
+            <div class="tile tile--blue"><div class="big">13.1% → 1.2%</div><div class="cap">error on accept/reject screening calls, under scaffold shift</div></div>
+            <div class="card-body">
+              <span class="tag">DS340W · Team of 3 · Fall 2026</span>
+              <h3>Reliable AI for Drug Candidate Screening</h3>
+              <p>In a team of three, we tested whether a model's 90% prediction intervals for drug solubility hold up. On average they do. On the least familiar molecules they don't, and those are exactly the ones a drug screen is looking for. Calibrating within novelty groups cuts that gap by more than half.</p>
+              <p class="shows"><b>What it shows:</b> I build on current research instead of just applying frameworks, and I report the uncomfortable result.</p>
+              <ul class="chips"><li>Python</li><li>scikit-learn</li><li>RDKit</li><li>Conformal prediction</li><li>92 tests</li></ul>
+              <div class="links"><a class="btn btn--small" href="https://github.com/aditikumar2157/DS-340W-Synthes-Project" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </article>
+
+          <article class="card" id="fingerprint" data-cat="ml research">
+            <div class="tile"><div class="big">CNN vs. BiLSTM</div><div class="cap">trained on LMSYS-Chat-1M</div></div>
+            <div class="card-body">
+              <span class="tag">Team project · Fall 2026</span>
+              <h3>LLM Fingerprinting</h3>
+              <p>Given a response, which family of large language model wrote it? Our team trained and compared CNN and BiLSTM classifiers on real chatbot conversations from the LMSYS-Chat-1M dataset.</p>
+              <p class="shows"><b>What it shows:</b> Deep learning and NLP on a question that matters more every month: telling AI-written text apart.</p>
+              <ul class="chips"><li>PyTorch</li><li>CNN</li><li>BiLSTM</li><li>NLP</li></ul>
+              <div class="links"><a class="btn btn--small" href="assets/docs/LLM_Fingerprinting_Report.pdf" data-doc="Report coming soon">Read the report</a></div>
+            </div>
+          </article>
+
+          <article class="card" id="wallet" data-cat="ml eng">
+            <div class="tile tile--red"><div class="big">42</div><div class="cap">REST endpoints, built for a hackathon</div></div>
+            <div class="card-body">
+              <span class="tag">IBM Bob-A-Thon · Summer 2026</span>
+              <h3>Bob's Your Wallet</h3>
+              <p>An assistant that collapses a bank relationship manager's pre-meeting prep into one app. A 12-intent classifier uses watsonx.ai when it's confident and falls back to rules when it isn't, so the product still works without live model access.</p>
+              <p class="shows"><b>What it shows:</b> Full-stack speed, and designing for when the AI isn't available.</p>
+              <ul class="chips"><li>FastAPI</li><li>React 19</li><li>watsonx.ai</li><li>SQLAlchemy</li></ul>
+            </div>
+          </article>
+
+          <article class="card" id="marketdata" data-cat="eng research">
+            <div class="tile tile--blue"><div class="big">5,000+/s</div><div class="cap">market-data updates at under 200 ms</div></div>
+            <div class="card-body">
+              <span class="tag">Research prototype · 2024</span>
+              <h3>Real-time financial data pipeline</h3>
+              <p>With Dr. Kaamran Raahemifar (Penn State IST), I streamed about 500 symbols over WebSockets instead of polling, with Redis pub/sub and automatic reconnection in under 5 seconds, then backtested strategies on 2+ years of data on GCP.</p>
+              <p class="shows"><b>What it shows:</b> Systems that keep running when the network doesn't cooperate.</p>
+              <ul class="chips"><li>Charles Schwab API</li><li>WebSockets</li><li>Redis</li><li>Python</li><li>GCP</li></ul>
+            </div>
+          </article>
+
+          <article class="card" id="cinema" data-cat="ml eng">
+            <div class="tile"><div class="big">Agents × Film</div><div class="cap">IBM track, Google Cloud × IBM hackathon</div></div>
+            <div class="card-body">
+              <span class="tag">Hackathon · Google Cloud × IBM</span>
+              <h3>Agentic Cinema</h3>
+              <p>An autonomous multi-agent system built for a media and entertainment workflow. watsonx capabilities are exposed to the agents as Model Context Protocol tools on Cloud Run, so the workflow can change without rewriting the agents.</p>
+              <p class="shows"><b>What it shows:</b> Where my love of film meets agentic AI.</p>
+              <ul class="chips"><li>Gemini</li><li>Vertex AI</li><li>Cloud Run</li><li>watsonx</li><li>MCP</li></ul>
+            </div>
+          </article>
+
+          <article class="card" id="cricketdata" data-cat="ml progress lead">
+            <div class="tile tile--red"><div class="big">Cricket × Data</div><div class="cap">Nittany Data Lab × Penn State Cricket</div></div>
+            <div class="card-body">
+              <span class="tag">Project lead · Nittany Data Lab · In progress</span>
+              <h3>Penn State Cricket analytics</h3>
+              <p>Every Penn State Cricket match is logged on CricClubs. As a Nittany Data Lab executive board member, I'm leading the partnership that turns that match data into machine learning and analytics for the team. I bring together NDL's data scientists and the club's players, and it's one of several NDL projects I lead.</p>
+              <p class="shows"><b>What it shows:</b> Cross-functional leadership. I sit on both sides of the table, as a player and as the project lead.</p>
+              <ul class="chips"><li>Project leadership</li><li>CricClubs data</li><li>Python</li><li>ML</li></ul>
+            </div>
+          </article>
+
+          <article class="card" id="busfare" data-cat="ml progress">
+            <div class="tile tile--blue"><div class="big">Buy now or wait?</div><div class="cap">State College ↔ Chicago bus fares</div></div>
+            <div class="card-body">
+              <span class="tag">Personal project · In progress</span>
+              <h3>Bus Price Optimizer</h3>
+              <p>For the State College–Chicago bus route, I'm building a system that decides whether to buy a ticket now or wait for a cheaper fare. A daily collector has been logging fares since October 2026; modeling comes next.</p>
+              <p class="shows"><b>What it shows:</b> I find data problems in everyday life, too.</p>
+              <ul class="chips"><li>Python</li><li>Data collection</li><li>Forecasting</li></ul>
+            </div>
+          </article>
+        </div>
+        <p class="small muted" style="margin-top:2rem">Tile numbers are taken from each project's own results. Want to know how I explain this work? See <a href="writing.html">Writing</a>. <a href="#top">Back to top ↑</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Sawan Pandita</h2>
+          <p>ML engineer from Chicago, IL · Computational Data Science, Penn State '27. I build models, explain them, and play cricket in between.</p>
+          <p><a href="mailto:sbp5882@psu.edu">sbp5882@psu.edu</a></p>
+        </div>
+        <div>
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="writing.html">Writing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Elsewhere</h3>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/sawan18" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://cricclubs.com/viewPlayer.do?playerId=undefined&amp;clubId=undefined&amp;tab=0" target="_blank" rel="noopener">CricClubs ↗</a></li>
+            <li><a href="https://www.instagram.com/pennstatecricket/" target="_blank" rel="noopener">Penn State Cricket on Instagram ↗</a></li>
+            <li><a href="https://boxd.it/elJsX" target="_blank" rel="noopener">Letterboxd ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="credits">Image credits: photos are from Sawan Pandita's own collection unless captioned otherwise. The wagon-wheel banner and number tiles were made in code for this site; project numbers come from each project's published results. Typeface: Plus Jakarta Sans (Google Fonts).</p>
+        <p>© <span id="year">2026</span> Sawan Pandita · <a href="#top">Back to top ↑</a></p>
+      </div>
+    </div>
+  </footer>
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
