@@ -15,6 +15,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Page turns between chapters: going to an earlier chapter turns the page back
+    addEventListener('pagereveal', function (e) {
+      var a = window.navigation && navigation.activation, order = ['index', 'about', 'resume', 'projects', 'writing', 'contact'];
+      var at = function (h) { if (!h || !h.url) return -1; var n = new URL(h.url).pathname.split('/').pop().replace(/\.html$/, ''); return order.indexOf(n || 'index'); };
+      if (!e.viewTransition || !a || !a.from || !e.viewTransition.types) return;
+      var from = at(a.from), to = at(a.entry);
+      if (from > -1 && to > -1 && to < from) e.viewTransition.types.add('back');
+    });
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +41,7 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="writing.html">Writing</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li class="ed-li"><button class="ed-switch" type="button" aria-pressed="false" aria-label="Cricket edition" title="Read this site in plain English or in cricket terms"><span class="ed-opt ed-opt--plain" aria-hidden="true">Plain</span><span class="ed-track" aria-hidden="true"><span class="ed-ball"></span></span><span class="ed-opt ed-opt--cricket" aria-hidden="true">Cricket</span></button></li>
         </ul>
       </nav>
       <a class="nav-cta" href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -99,6 +110,13 @@
         </dl>
       </div>
     </section>
+    <nav class="page-turn" aria-label="Chapters">
+      <div class="container page-turn-row">
+        <a class="pt pt--prev" href="writing.html"><span class="pt-k"><span aria-hidden="true">←</span> Previous chapter</span><span class="pt-t">IV. <i>Writing</i></span></a>
+        <p class="pt-folio">Chapter V of V</p>
+        <a class="pt pt--next" href="index.html#almanac"><span class="pt-k">Close the book <span aria-hidden="true">→</span></span><span class="pt-t">Back to the <i>cover</i></span></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">

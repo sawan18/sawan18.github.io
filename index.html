@@ -15,6 +15,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Page turns between chapters: going to an earlier chapter turns the page back
+    addEventListener('pagereveal', function (e) {
+      var a = window.navigation && navigation.activation, order = ['index', 'about', 'resume', 'projects', 'writing', 'contact'];
+      var at = function (h) { if (!h || !h.url) return -1; var n = new URL(h.url).pathname.split('/').pop().replace(/\.html$/, ''); return order.indexOf(n || 'index'); };
+      if (!e.viewTransition || !a || !a.from || !e.viewTransition.types) return;
+      var from = at(a.from), to = at(a.entry);
+      if (from > -1 && to > -1 && to < from) e.viewTransition.types.add('back');
+    });
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +41,7 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="writing.html">Writing</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li class="ed-li"><button class="ed-switch" type="button" aria-pressed="false" aria-label="Cricket edition" title="Read this site in plain English or in cricket terms"><span class="ed-opt ed-opt--plain" aria-hidden="true">Plain</span><span class="ed-track" aria-hidden="true"><span class="ed-ball"></span></span><span class="ed-opt ed-opt--cricket" aria-hidden="true">Cricket</span></button></li>
         </ul>
       </nav>
       <a class="nav-cta" href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -40,12 +51,13 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <p class="masthead"><span class="mh-title">The All-Rounder's Almanac</span><span class="mh-mid">Records · Reports · Scores</span><span class="mh-ed">Edition 2027</span></p>
+        <p class="masthead"><a class="mh-title" href="#almanac">The All-Rounder's Almanac</a><span class="mh-mid" data-cricket="Records · Reports · Scores">Experience · Projects · Research</span><a class="mh-ed" href="#almanac">Edition 2027 · Open the book ↓</a></p>
       </div>
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">Chicago, IL · Penn State Computational Data Science · Mathematics minor · Class of 2027</p>
-          <h1>ML engineer.<br><em>All-rounder.</em></h1>
+          <h1>ML engineer.<br><em><span class="gloss" tabindex="0" aria-describedby="def-allrounder">All-rounder.</span></em></h1>
+          <p class="def-card" id="def-allrounder" role="tooltip"><b>all-round·er</b> <i>noun</i><span><em>1. Cricket.</em> A player picked to bat <i>and</i> bowl.</span><span><em>2. Engineering.</em> Someone who builds ML systems <i>and</i> explains them.</span></p>
           <p class="lead">I'm Sawan Pandita. I build machine learning systems, ship them to production, and prove when they can be trusted. Three internships, a published paper, and a cricket team headed to Nationals.</p>
           <ul class="creds" aria-label="Credentials">
             <li><span class="cred-name"><img class="logo" src="assets/img/logos/ibm.svg" data-png="assets/img/logos/ibm.png" data-wordmark="IBM" alt="IBM" height="30"></span><span class="cred-what">Platform Eng. Co-op</span></li>
@@ -58,6 +70,7 @@
             <a class="btn" href="projects.html">See my projects <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn--ghost" href="assets/docs/Sawan_Pandita_Resume.pdf" download>Resume PDF <span aria-hidden="true">↓</span></a>
           </div>
+          <p class="hero-skim"><a href="#at-a-glance">Short on time? The 30-second read <span aria-hidden="true">↓</span></a></p>
         </div>
         <div class="crease">
           <img class="wheel" src="assets/img/wagon-wheel.svg" alt="Banner illustration: a cricket wagon-wheel chart, with lines radiating from the pitch to show where shots went. Boundaries are blue and sixes are red." width="1000" height="1000">
@@ -67,7 +80,7 @@
           <a class="chip chip--a" href="writing.html#paper"><i aria-hidden="true"></i>arXiv · 2nd author</a>
           <a class="chip chip--b" href="projects.html#drift"><i aria-hidden="true"></i>IBM · shipped to production</a>
           <a class="chip chip--c" href="about.html#off-the-field"><i aria-hidden="true"></i>Penn State Cricket · Nationals</a>
-          <p class="legend" aria-hidden="true"><span><i style="background:#0F2A55;opacity:.5"></i>Runs</span><span><i style="background:#2B5FB8"></i>Fours</span><span><i style="background:#C0322B"></i>Sixes</span></p>
+          <p class="legend" aria-hidden="true" data-cricket='<span><i style="background:#0F2A55;opacity:.5"></i>Runs</span><span><i style="background:#2B5FB8"></i>Fours</span><span><i style="background:#C0322B"></i>Sixes</span>'><span>The chart is a cricket wagon wheel: one line per shot</span></p>
         </div>
       </div>
     </section>
@@ -80,11 +93,11 @@
     </section>
 
 
-    <section class="profile" aria-labelledby="profile-h">
+    <section class="profile" id="at-a-glance" aria-labelledby="profile-h">
       <div class="container">
         <div class="profile-card reveal">
           <div class="profile-head">
-            <p class="eyebrow">Player profile</p>
+            <p class="eyebrow xl" data-cricket="Player profile">At a glance</p>
             <h2 id="profile-h">The 30-second <em>read.</em></h2>
             <p class="profile-name">PANDITA, Sawan</p>
             <p>Everything a recruiter needs before the next tab. Each line links to the proof.</p>
@@ -107,10 +120,221 @@
       </div>
     </section>
 
+    <section class="almanac" id="almanac" aria-labelledby="almanac-h">
+      <div class="container">
+        <div class="almanac-head">
+          <p class="eyebrow">The almanac</p>
+          <h2 id="almanac-h">Turn the <em>pages.</em></h2>
+          <p><span data-cricket="Everything on this site, bound as a cricket almanac.">Everything on this site, bound into one small book.</span> <span class="almanac-how">Click a page, drag its corner or use the arrow keys.</span></p>
+        </div>
+        <div class="book-stage">
+          <div class="book" id="book" tabindex="0" role="region" aria-roledescription="book" aria-label="The All-Rounder's Almanac. Use the left and right arrow keys to turn the pages.">
+
+            <article class="pg pg--cover" data-title="Front cover">
+              <div class="cover-frame">
+                <p class="cv-ed">Edition 2027</p>
+                <h3 class="cv-title">The All-Rounder's <span>Almanac</span></h3>
+                <svg class="cv-wheel" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="100" cy="100" r="44" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/><rect x="96.5" y="86" width="7" height="28" fill="none" stroke="currentColor" stroke-width=".8"/><line x1="100" y1="100" x2="136.0" y2="178.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="72.3" y2="147.1" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="46.7" y2="102.0" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="94.3" y2="162.4" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="61.2" y2="176.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="121.3" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="100" x2="141.8" y2="84.7" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="91.8" y2="14.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="125.6" y2="182.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="164.3" y2="34.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="100" x2="107.5" y2="134.5" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="163.3" y2="90.2" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="16.4" y2="79.7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="9.3" y2="84.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="100" x2="68.0" y2="76.7" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="8.9" y2="113.0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="100" x2="152.6" y2="168.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="70.6" y2="68.2" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="80.0" y2="52.8" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="37.3" y2="107.8" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="26.9" y2="54.7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="50.9" y2="177.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="100" x2="138.5" y2="23.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="134.9" y2="121.7" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="175.7" y2="140.9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="31.2" y2="80.7" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="41.0" y2="37.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="135.7" y2="21.7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="9.3" y2="84.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="100" x2="157.7" y2="163.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="150.6" y2="55.0" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="119.2" y2="141.6" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/><line x1="100" y1="100" x2="31.4" y2="151.9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="100" y1="100" x2="142.7" y2="154.0" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/></svg>
+                <p class="cv-sub" data-cricket="Records · Reports · Scores">Experience · Projects · Research</p>
+                <p class="cv-name">Sawan Pandita</p>
+                <p class="cv-hint" aria-hidden="true">Open the book <span>→</span></p>
+              </div>
+            </article>
+
+            <article class="pg pg--endpaper" data-title="Inside cover">
+              <div class="bookplate">
+                <p class="bp-k">Ex libris</p>
+                <p class="bp-name">The reader</p>
+                <p class="bp-note">Compiled in Chicago, Illinois and State College, Pennsylvania by Sawan Pandita, No.&nbsp;18.</p>
+              </div>
+            </article>
+
+            <article class="pg pg--title" data-title="Title page">
+              <span class="tp-ball" aria-hidden="true"></span>
+              <h3 class="tp-title">The All-Rounder's Almanac</h3>
+              <p class="tp-sub">Records, reports and scores of an ML engineer who builds <em>and</em> explains</p>
+              <p class="tp-ed">Edition 2027</p>
+              <p class="tp-by">Compiled by <b>Sawan Pandita</b><br>Penn State · Computational Data Science<br>Minor in Mathematics</p>
+              <p class="tp-imprint">Chicago, Illinois · State College, Pennsylvania</p>
+            </article>
+
+            <article class="pg" data-title="Contents">
+              <p class="rh">The All-Rounder's Almanac</p>
+              <h3 class="pg-h">Contents</h3>
+              <ol class="toc">
+                <li><button type="button" data-goto="4"><span>Editor's note</span><i></i><b>4</b></button></li>
+                <li><button type="button" data-goto="5"><span data-cricket="Player profile">Profile</span><i></i><b>5</b></button></li>
+                <li><button type="button" data-goto="6"><span data-cricket="Career record">Experience</span><i></i><b>6</b></button></li>
+                <li><button type="button" data-goto="7"><span data-cricket="The scorecard">By the numbers</span><i></i><b>7</b></button></li>
+                <li><button type="button" data-goto="8"><span data-cricket="Selected innings">Selected projects</span><i></i><b>8</b></button></li>
+                <li><button type="button" data-goto="9"><span>Published work</span><i></i><b>9</b></button></li>
+                <li><button type="button" data-goto="10"><span>Off the field</span><i></i><b>10</b></button></li>
+                <li><button type="button" data-goto="11"><span data-cricket="Close of play">Contact</span><i></i><b>11</b></button></li>
+              </ol>
+              <p class="pg-small">The full chapters: <a href="about.html">I. About</a> · <a href="resume.html">II. Resume</a> · <a href="projects.html">III. Projects</a> · <a href="writing.html">IV. Writing</a> · <a href="contact.html">V. Contact</a></p>
+              <p class="folio">3</p>
+            </article>
+
+            <article class="pg" data-title="Editor's note">
+              <p class="rh">Editor's note</p>
+              <h3 class="pg-h">Editor's note</h3>
+              <p class="pg-stand">Data science was everywhere I already looked.</p>
+              <p class="dropcap">Sports, media, agriculture, healthcare, finance: every field I was curious about ran on data. Then I started reading books that connected the pieces, and data science became the thread tying them together. It's the science of working with uncertainty.</p>
+              <p>Across my work, one question keeps coming up: when should you believe a model? Building one is half the job. Knowing when to trust it is the other half.</p>
+              <p class="pg-sig">S.P.</p>
+              <p class="folio">4</p>
+            </article>
+
+            <article class="pg" data-title="Profile" data-title-cricket="Player profile">
+              <p class="rh">The All-Rounder's Almanac</p>
+              <h3 class="pg-h xl" data-cricket="Player profile">Profile</h3>
+              <div class="pg-body">
+              <figure class="plate plate--right">
+                <img src="assets/img/headshot.jpg" alt="Professional headshot of Sawan Pandita in a navy suit and burgundy tie" loading="lazy" width="800" height="1000">
+                <figcaption>Plate I · Sawan Pandita</figcaption>
+              </figure>
+              <p class="pp-name">PANDITA, Sawan</p>
+              <dl class="pp">
+                <div><dt>From</dt><dd>Chicago, Illinois</dd></div>
+                <div><dt>Studies</dt><dd>Penn State, B.S. Computational Data Science, minor in Mathematics. Class of 2027.</dd></div>
+                <div><dt class="xl" data-cricket="Sides">Teams</dt><dd>IBM · Prolaio · Reality AI Lab · Nittany Data Lab · Penn State Cricket</dd></div>
+                <div><dt>Trained</dt><dd>Karnataka Youth Cricket Academy, India</dd></div>
+                <div><dt>Role</dt><dd>All-rounder: builds <em>and</em> explains</dd></div>
+                <div><dt>Shirt</dt><dd>No. 18</dd></div>
+              </dl>
+              </div>
+              <p class="folio">5</p>
+            </article>
+
+            <article class="pg" data-title="Experience" data-title-cricket="Career record">
+              <p class="rh" data-cricket="Career record">Experience</p>
+              <h3 class="pg-h xl" data-cricket="Career record">Experience</h3>
+              <p class="pg-small" data-cricket="Every side so far, with the top score from each.">Every team so far, with the best result from each.</p>
+              <table class="ct">
+                <thead><tr><th scope="col" class="xl" data-cricket="Season">Year</th><th scope="col" class="xl" data-cricket="Side">Team</th><th scope="col" class="xl" data-cricket="Top score">Best result</th></tr></thead>
+                <tbody>
+                  <tr><td>2024</td><td><b>Reality AI Lab</b><i>AI Engineering Intern</i></td><td>LLMs fine-tuned on Vertex AI</td></tr>
+                  <tr><td>2024</td><td><b>Penn State IST</b><i>Research prototype</i></td><td>5,000+ updates a second</td></tr>
+                  <tr><td>2025</td><td><b>Prolaio</b><i>Software Eng. Intern</i></td><td>~12 → 3 min per patient</td></tr>
+                  <tr><td>2026</td><td><b>Penn State Eng.</b><i>arXiv, second author</i></td><td>96% fewer vulnerabilities</td></tr>
+                  <tr><td>2026</td><td><b>IBM</b><i>Platform Eng. Co-op</i></td><td>40 signals → 1 score</td></tr>
+                  <tr><td>Now</td><td><b>Nittany Data Lab</b><i>Executive board</i></td><td>Leads cricket analytics</td></tr>
+                </tbody>
+              </table>
+              <p class="pg-more"><a href="resume.html#experience">Full record in II. Resume →</a></p>
+              <p class="folio">6</p>
+            </article>
+
+            <article class="pg" data-title="By the numbers" data-title-cricket="The scorecard">
+              <p class="rh">The All-Rounder's Almanac</p>
+              <h3 class="pg-h xl" data-cricket="The scorecard">By the numbers</h3>
+              <p class="pg-small">Numbers from work I've actually shipped.</p>
+              <ul class="sc">
+                <li><b>96<small>%</small></b><span>fewer security vulnerabilities in DeepSeek-Coder-1.3B's code, in our arXiv paper</span></li>
+                <li><b>40</b><span>behavioral signals in one client health score, at IBM</span></li>
+                <li><b>9,574</b><span>molecules in our DS340W study of when uncertainty can be trusted</span></li>
+                <li><b>3</b><span>software and AI internships before senior year</span></li>
+              </ul>
+              <p class="folio">7</p>
+            </article>
+
+            <article class="pg" data-title="Selected projects" data-title-cricket="Selected innings">
+              <p class="rh" data-cricket="Selected innings">Selected projects</p>
+              <h3 class="pg-h xl" data-cricket="Selected innings">Selected projects</h3>
+              <ol class="inn">
+                <li><b>40 → 1</b><span><a href="projects.html#drift">Client Relationship Drift Detector</a> IBM. Catches clients drifting away weeks before a single threshold would.</span></li>
+                <li><b>36.35% → 1.45%</b><span><a href="projects.html#securecode">Safer code from LLMs</a> arXiv preprint. An LLM repairs its own code from compiler, scanner and symbolic-execution feedback.</span></li>
+                <li><b>13.1% → 1.2%</b><span><a href="projects.html#ds340w">Reliable AI for drug screening</a> DS340W. When a model's "90% sure" really means 90%.</span></li>
+              </ol>
+              <p class="pg-more"><a href="projects.html" data-cricket="Every innings in III. Projects →">Every project in III. Projects →</a></p>
+              <p class="folio">8</p>
+            </article>
+
+            <article class="pg" data-title="Published work">
+              <p class="rh">The All-Rounder's Almanac</p>
+              <h3 class="pg-h">Published work</h3>
+              <div class="pub">
+                <p class="pub-k">arXiv:2601.00509 · 2026</p>
+                <p class="pub-t">Improving LLM-Assisted Secure Code Generation through Retrieval-Augmented-Generation and Multi-Tool Feedback</p>
+                <p>Second of five authors, with Dr. Suman Saha, Penn State College of Engineering. Cut DeepSeek-Coder-1.3B's security error rate from 36.35% to 1.45%.</p>
+                <p class="pg-more"><a href="https://arxiv.org/abs/2601.00509" target="_blank" rel="noopener">Read on arXiv ↗</a></p>
+              </div>
+              <div class="pub">
+                <p class="pub-k">Research report · DS340W</p>
+                <p class="pub-t">When is a model's "90% sure" really 90%?</p>
+                <p>A team study of calibrated intervals for drug candidate screening, and where they fall short.</p>
+                <p class="pg-more"><a href="writing.html#ds340w-report">Read in IV. Writing →</a></p>
+              </div>
+              <p class="folio">9</p>
+            </article>
+
+            <article class="pg" data-title="Off the field">
+              <p class="rh">Off the field</p>
+              <h3 class="pg-h">Off the field</h3>
+              <div class="pg-body">
+              <figure class="plate plate--right plate--tall">
+                <img src="assets/img/cricket-portrait.jpg" alt="Sawan in Penn State Club Cricket kit and batting gloves during a team photoshoot" loading="lazy" width="800" height="999">
+                <figcaption>Plate II · Penn State Cricket</figcaption>
+              </figure>
+              <ul class="ofs">
+                <li><b>India.</b> Trained at the Karnataka Youth Cricket Academy.</li>
+                <li><b>Penn State.</b> NCCA and Collegiate Cricket League. Qualified for Nationals.</li>
+                <li><b>Chicago.</b> Chicago Premier Cricket League.</li>
+                <li><b>Next.</b> Minor League Cricket, and one day the USA national team.</li>
+              </ul>
+              <p class="pg-small">Also: high-school tennis, No Refund Theatre, and a Letterboxd log of every film I watch.</p>
+              </div>
+              <p class="folio">10</p>
+            </article>
+
+            <article class="pg" data-title="Contact" data-title-cricket="Close of play">
+              <p class="rh">The All-Rounder's Almanac</p>
+              <h3 class="pg-h xl" data-cricket="Close of play">Contact</h3>
+              <p class="pg-stand">Let's build something people can trust.</p>
+              <p>Full-time from May 2027, for ML, AI, software and forward-deployed engineering teams.</p>
+              <ul class="cop">
+                <li><span>Email</span><a href="mailto:sbp5882@psu.edu">sbp5882@psu.edu</a></li>
+                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">in/sawanpandita ↗</a></li>
+                <li><span>GitHub</span><a href="https://github.com/sawan18" target="_blank" rel="noopener">sawan18 ↗</a></li>
+                <li><span>Resume</span><a href="assets/docs/Sawan_Pandita_Resume.pdf" download>One-page PDF ↓</a></li>
+              </ul>
+              <p class="folio">11</p>
+            </article>
+
+            <article class="pg pg--endpaper" data-title="Inside back cover">
+              <div class="bookplate">
+                <p class="bp-k">Colophon</p>
+                <p class="bp-note">Set in Newsreader and Plus Jakarta Sans. Bound in HTML, CSS and a little JavaScript, with no libraries. The wagon wheel on the cover was drawn in code.</p>
+              </div>
+            </article>
+
+            <article class="pg pg--cover pg--back" data-title="Back cover">
+              <div class="cover-frame">
+                <span class="bc-ball" aria-hidden="true"></span>
+                <p class="bc-quote">“Hardworking, driven, process-oriented.”</p>
+                <p class="bc-attr">My teammates' words</p>
+                <button type="button" class="bc-again" data-goto="0">Read it again</button>
+                <p class="cv-ed">Edition 2027</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+        <div class="book-controls" hidden>
+          <button type="button" class="bk-btn" data-book="prev" aria-label="Previous page"><span aria-hidden="true">←</span> Back</button>
+          <button type="button" class="bk-btn bk-btn--toc" data-goto="3">Contents</button>
+          <p class="bk-status" aria-live="polite">Front cover</p>
+          <button type="button" class="bk-btn bk-btn--next" data-book="next" aria-label="Next page">Turn <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+
     <section class="section--tight">
       <div class="container reveal">
         <p class="eyebrow">Why "all-rounder"</p>
         <h2>In cricket, an all-rounder bats <em>and</em> bowls.<br>I build <em>and</em> explain.</h2>
+        <p class="ed-hint" data-cricket='You are reading the cricket edition. Prefer it plain? <button type="button" class="link-btn" data-edition="plain">Switch back to plain English</button>.'>This site is written in plain English. Fluent in cricket? <button type="button" class="link-btn" data-edition="cricket">Read the cricket edition</button>.</p>
         <div class="trio">
           <a href="projects.html">
             <span class="num">01</span>
@@ -136,7 +360,7 @@
 
     <section class="section scorecard" aria-labelledby="scorecard-h">
       <div class="container reveal">
-        <p class="eyebrow">The scorecard</p>
+        <p class="eyebrow xl" data-cricket="The scorecard">By the numbers</p>
         <h2 id="scorecard-h">Numbers from work I've <em>actually</em> shipped.</h2>
         <div class="stats">
           <div class="stat">
@@ -301,6 +525,13 @@
         </div>
       </div>
     </section>
+    <nav class="page-turn" aria-label="Chapters">
+      <div class="container page-turn-row">
+        <span></span>
+        <p class="pt-folio">Front matter</p>
+        <a class="pt pt--next" href="about.html"><span class="pt-k">Turn the page <span aria-hidden="true">→</span></span><span class="pt-t">I. <i>About</i></span></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
