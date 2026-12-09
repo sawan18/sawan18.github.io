@@ -68,29 +68,13 @@
     });
   });
 
-  // Reveal-on-scroll and count-up numbers
+  // Reveal on scroll
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var countUp = function (el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var decimals = (el.getAttribute('data-count').split('.')[1] || '').length;
-    if (reduce || isNaN(target)) return;
-    var start = null, dur = 1200;
-    var fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); };
-    var step = function (t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    el.textContent = fmt(0);
-    requestAnimationFrame(step);
-  };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add('in');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
         io.unobserve(e.target);
       });
     }, { threshold: 0.15 });
@@ -119,27 +103,14 @@
   }
 
 
-  // ---- v2: scroll progress bar, career timeline line, custom cursor ----
+  // ---- v2: scroll progress bar, custom cursor ----
   var bar = document.querySelector('.progress span');
-  var tl = document.querySelector('.tl');
-  var tlLine = tl && tl.querySelector('.tl-progress');
-  var tlItems = tl ? tl.querySelectorAll('.tl-item') : [];
   var ticking = false;
   var onScrollV2 = function () {
     ticking = false;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
-    if (tlLine) {
-      var r = tl.getBoundingClientRect();
-      var mark = window.innerHeight * 0.6;               // the line "draws" up to 60% down the screen
-      var p = Math.max(0, Math.min((mark - r.top) / r.height, 1));
-      if (reduce) p = 1;
-      tlLine.style.transform = 'scaleY(' + p + ')';
-      tlItems.forEach(function (it) {
-        it.classList.toggle('passed', reduce || it.getBoundingClientRect().top + 30 < mark);
-      });
-    }
   };
   var requestV2 = function () { if (!ticking) { ticking = true; requestAnimationFrame(onScrollV2); } };
   window.addEventListener('scroll', requestV2, { passive: true });
@@ -154,7 +125,7 @@
     document.body.appendChild(ring); document.body.appendChild(dot);
     html.classList.add('has-cursor');
     var mx = -100, my = -100, rx = -100, ry = -100, started = false;
-    var darkZones = '.scorecard, .cta, .field-card--cricket, .tile, .site-footer, .writing .spine, .contact-card--primary, .btn:not(.btn--ghost):not(.btn--light), .board, .photo, .portrait, .almanac';
+    var darkZones = '.cta, .field-card--cricket, .tile, .site-footer, .writing .spine, .contact-card--primary, .btn:not(.btn--ghost):not(.btn--light), .board, .photo, .portrait, .almanac';
     var lightInDark = '.pg:not(.pg--cover):not(.pg--endpaper), .bookplate';   // paper pages inside the dark almanac
     var clickable = 'a, button, [role="button"], label, summary, .leaf.is-next, .leaf.is-prev';
     document.addEventListener('mousemove', function (e) {
