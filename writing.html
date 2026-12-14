@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing | Sawan Pandita</title>
   <meta name="claude:search" content="A personal portfolio website for a computational data science student, with pages for home, about, resume, projects, writing samples and contact. Navy, paper and red design styled like a printed cricket almanac, built around a wagon-wheel illustration, with project cards that lead with one key number. Also called an e-portfolio or personal website.">
-  <meta name="description" content="Writing samples by Sawan Pandita: a research paper, a research report and technical briefs.">
+  <meta name="description" content="Four writing samples by Sawan Pandita, each with a reflection, the full text and a PDF: a technical description, an instruction set, a document redesign and a research brief.">
   <meta name="author" content="Sawan Pandita">
   <meta property="og:title" content="Writing | Sawan Pandita">
-  <meta property="og:description" content="Writing samples by Sawan Pandita: a research paper, a research report and technical briefs.">
+  <meta property="og:description" content="Four writing samples by Sawan Pandita, each with a reflection, the full text and a PDF: a technical description, an instruction set, a document redesign and a research brief.">
   <meta name="theme-color" content="#0F2A55">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,12 +54,442 @@
       <div class="container">
         <p class="eyebrow"><span class="folio">IV.</span> Writing</p>
         <h1>Things I've <em>explained.</em></h1>
-        <p class="lead">Data science employers want to know two things: can you build a model, and can you explain one? The <a href="projects.html">Projects</a> page answers the first. These samples answer the second. Each one says what it is, who it was written for, and what it shows about me.</p>
+        <p class="lead">Data science employers want to know two things: can you build a model, and can you explain one? The <a href="projects.html">Projects</a> page answers the first. These four samples answer the second. Each one opens with a short reflection on why I chose it, what it is and what it shows. You can read the whole piece on this page or download it as a PDF.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container writing-list">
+        <!-- ===== ENG 202C writing samples (temporary): start ===== -->
+        <div class="samples-head">
+          <h2>Four writing <em>samples.</em></h2>
+          <ol class="samples-nav">
+            <li><a href="#technical-description">Technical description</a></li>
+            <li><a href="#instruction-set">Instruction set</a></li>
+            <li><a href="#document-redesign">Document redesign</a></li>
+            <li><a href="#brief">Research brief</a></li>
+          </ol>
+        </div>
+
+        <article class="writing writing--sample" id="technical-description">
+          <div class="spine">
+            <span class="kind">Technical description</span>
+            <div class="meta"><b>Sample 1 of 4</b>ENG 202C · Fall 2026</div>
+          </div>
+          <div class="body">
+            <h3>Components and Signal Path of a Hybrid ANC Earcup</h3>
+            <section class="reflection" aria-labelledby="refl-1">
+              <h4 id="refl-1">Reflection</h4>
+              <dl>
+                <div><dt>Why I chose it</dt><dd>Most of what I explain is software. This sample made me explain a physical device instead, part by part, to a reader who can't open it up and look. It's the best test here of whether I can make a hidden process clear.</dd></div>
+                <div><dt>What it is</dt><dd>A four-page technical description of one earcup in a pair of noise-cancelling headphones. It names the seven main parts, explains what each one does, then follows the signal through one complete cycle, with three labelled figures.</dd></div>
+                <div><dt>What it shows</dt><dd>I can break a system into parts and describe them in the order the signal moves. I can also use numbers to make a design limit concrete: the same 50 µs delay still allows 24 dB of cancellation at 200 Hz, but only 10 dB at 1 kHz.</dd></div>
+              </dl>
+            </section>
+            <div class="btn-row"><a class="btn btn--small" href="assets/docs/Technical_Description_ANC_Earcup.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <details class="sample">
+            <summary><span class="sample-open">Read the full technical description here</span><span class="sample-close">Close the technical description</span></summary>
+            <div class="doc" data-sample="td">
+              <h4 class="doc-title">Components and Signal Path of a Hybrid ANC Earcup</h4>
+              <h5>Introduction</h5>
+              <p>Any ANC headphone, like the one below, is a portable device composed of microphones, a DSP, and drivers providing anti-noise to the ear canal to cancel background noise. The solution utilizes the destructive interference [1] between two waves with the same amplitude and a phase difference of 180° (see Figure 1).</p>
+              <p>The ANC is present along with the passive barrier, which is made up of the earpad seal and the walls of the cup. The passive barrier significantly attenuates the sound when higher than about 1 kHz and from there on the ANC starts to filter out the unchanging low-frequency sound that gets through [1], a typical example being the drone of an engine or of an air-conditioner. This article describes the signal path in a hybrid earcup that employs both a feedforward and a feedback microphone [1].</p>
+              <figure><img src="assets/img/writing/anc-fig-1.png" width="1185" height="809" loading="lazy" alt="Three stacked line charts of amplitude over time: an ambient noise wave in red, its mirror-image anti-noise copy in blue, and their nearly flat sum in green."><figcaption><b>Figure 1.</b> <i>Destructive interference: a noise wave, its inverted copy, and the near-zero sum. Source: Generated using Google Gemini [2].</i></figcaption></figure>
+              <h5>System Overview</h5>
+              <p>The seven main building blocks of a hybrid ANC earcup, which create a feedforward path of the noise before it passes the ears and a feedback loop that adjusts the residual error, are shown in Figure 2.</p>
+              <ul>
+                <li>Reference microphones (feedforward), mounted on the outer shell</li>
+                <li>Error microphone (feedback), mounted inside the cup</li>
+                <li>Analog-to-digital converter (ADC)</li>
+                <li>Digital signal processor (DSP)</li>
+                <li>Digital-to-analog converter (DAC) and amplifier</li>
+                <li>Dynamic driver (speaker)</li>
+                <li>Battery and passive structure</li>
+              </ul>
+              <figure><img src="assets/img/writing/anc-fig-2.png" width="1332" height="769" loading="lazy" alt="Cross-section of an earcup. Ambient noise enters a reference microphone on the outer shell and passes to a board with the ADC, DSP and DAC, then an amplifier, then the dynamic driver, which sends anti-noise and music to the ear canal. An error microphone near the ear feeds back to the board. A battery powers the board."><figcaption><b>Figure 2.</b> <i>Cross-section of a hybrid ANC earcup, with the signal path in color. Source: Generated using Google Gemini [2].</i></figcaption></figure>
+              <h5>Feedforward Reference Microphones</h5>
+              <p>On each earcup we add one or two micro-electro-mechanical (MEMS) microphones to the face of each shell. Each measures approximately 3x4 mm and is less than 1.5 mm thick. A port runs through the shell to a sound detecting silicon membrane that converts the air-pressure waves into a voltage. These microphones are sitting between the sound source and the listener's head, so will register the sound about 90 microseconds before your ears will, so our entire signal chain must be finished in less time than it takes for the sound to reach an individual's head, generating an opposing anti-noise signal.</p>
+              <h5>Feedback Error Microphone</h5>
+              <p>MEMS two sits in the cup in between the driver and the ear canal. It takes the residual sound at the ear: the sound that is left after the passive isolation and cancellation, and the music. The DSP modifies its output to the sound in the cup so that the system accommodates the unmeasurable fit, seal and shape of the individual’s head that the reference microphones can't account for. Feedback alone is too slow because it only senses the noise as it enters the ear; feedforward alone cannot counteract the leaks; you need a hybrid of feedback and feedforward technology.</p>
+              <h5>ADC, DSP, and DAC</h5>
+              <p>The ADC converts the microphones' (one microphone for each driver, sampled at 48,000 per second at 16 to 24 bits per sample in the common case) voltage to digital data and streams that data to the DSP. The DSP models the path from the reference microphone to the ear and the path from the driver to the ear using an adaptive filter (often a filtered-x least-mean-squares, or FxLMS [1]) adaptive filter, creating a phase inverted copy of the noise (which will arrive at the ear), and sums the music signal with that. The DAC converts the summed signal to a voltage, which the amplifier drives to the speaker.</p>
+              <p>Latency dominates the design constraint. A delay of t seconds (or cycles) produces a phase of 360ft degrees at frequency f, and a phase error of φ produces a residual amplitude of 2sin(φ/2). A 50 µs delay at 200 Hz is a phase error of 3.6° giving 24 dB of cancellation, whereas the same delay at 1 kHz produces an 18° phase error giving only 10 dB of cancellation. Since two samples of delay at 48 kHz is about 42 µs, this is close to 50 µs and a dedicated low-latency path is used for the cancellation signal.</p>
+              <h5>Dynamic Driver</h5>
+              <p>The "transducer" (or "driver") is the vibrating-polymer-diaphragm driving-voice-coil assembly in a magnetic field. Earbud drivers are typically 6-12 mm across, while over-ear drivers are 30-40 mm. The driver receives a single summed signal of your music and anti-noise. It must produce low-distortion, low-frequency vibrations (any errors in the anti-noise waveform that it generates results in residual noise in your ear canal), and the air in the sealed cup transmits the vibrations to your ear canal.</p>
+              <h5>Battery and Passive Structure</h5>
+              <p>The microphones, the converters, the DSP and the amplifier draw power from just one or two small miniature lithium-ion polymer batteries of a few hundred milliamp hours (mAh). The electronics are always running when ANC is enabled so the ANC will draw from the battery more than passive headphones when they are switched on. The passive design is a dense polymer cup and an open-cell foam earpad covered with either fabric or leather.</p>
+              <h5>One Complete Operating Cycle</h5>
+              <p>Figure 3 summarizes one full cycle, and the numbered steps describe it.</p>
+              <figure><img src="assets/img/writing/anc-fig-3.png" width="1308" height="445" loading="lazy" alt="Flow diagram: reference microphone, ADC, DSP adaptive filter (with music input), DAC and amplifier, dynamic driver, ear. A dashed red feedback line runs from the ear through the error microphone back to the ADC."><figcaption><b>Figure 3.</b> <i>Signal path of one ANC cycle, with the feedback loop in red.</i></figcaption></figure>
+              <ol>
+                <li>A noise pressure wave reaches the reference microphone, which converts it to a voltage.</li>
+                <li>The ADC samples the voltage.</li>
+                <li>The DSP filters the samples to produce an anti-noise signal and adds the music signal.</li>
+                <li>The DAC and amplifier convert the result to a driving signal.</li>
+                <li>The driver emits the anti-noise, which meets the leaked noise in the ear cavity and cancels most of it by destructive interference.</li>
+                <li>The error microphone measures the residual sound, and the DSP updates its filter coefficients.</li>
+              </ol>
+              <p>At a 48 kHz sampling rate, this loop repeats 48,000 times per second.</p>
+              <h5>Conclusion</h5>
+              <p>The hybrid ANC earcup can cancel out ambient low-frequency sounds in the best case by about 20 to 30 dB. It will never totally block out the noise: the odd high-pitched bang (perhaps a door slamming) gets through because the adaptive filter has to refresh itself. The combination of passive isolation and ANC kills off the high and low notes.</p>
+              <h5>References</h5>
+              <p class="ref">[1] S. M. Kuo and D. R. Morgan, “Active noise control: A tutorial review,” <i>Proceedings of the IEEE</i>, vol. 87, no. 6, June 1999.</p>
+              <p class="ref">[2] Google Gemini, “Destructive interference, hybrid ANC earcup cross-section, and signal path diagrams,” AI visual generator, prompted by S. Pandita, Oct. 2026.</p>
+            </div>
+            <p class="sample-end"><a href="#technical-description">Back to the reflection ↑</a></p>
+          </details>
+        </article>
+
+        <article class="writing writing--sample" id="instruction-set">
+          <div class="spine">
+            <span class="kind">Instruction set</span>
+            <div class="meta"><b>Sample 2 of 4</b>ENG 202C · Fall 2026</div>
+          </div>
+          <div class="body">
+            <h3>How to Replace a Switch on a Hot-Swappable Mechanical Keyboard</h3>
+            <section class="reflection" aria-labelledby="refl-2">
+              <h4 id="refl-2">Reflection</h4>
+              <dl>
+                <div><dt>Why I chose it</dt><dd>Instructions are the least forgiving kind of writing here: if a step is vague, somebody bends a pin. I chose this one because a beginner can follow it from start to finish and check at each stage that it worked.</dd></div>
+                <div><dt>What it is</dt><dd>A seven-page guide that takes a beginner through replacing one key switch in about 15 minutes. It has safety information up front, six timed stages, seven figures, a troubleshooting table and a glossary.</dd></div>
+                <div><dt>What it shows</dt><dd>I can write for someone who has never done the task. Steps are short commands, cautions come before the step they protect, and "Result" lines tell the reader what they should see before moving on. The troubleshooting table plans for what goes wrong, not only what goes right.</dd></div>
+              </dl>
+            </section>
+            <div class="btn-row"><a class="btn btn--small" href="assets/docs/Instruction_Set_Keyboard_Switch.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <details class="sample">
+            <summary><span class="sample-open">Read the full instruction set here</span><span class="sample-close">Close the instruction set</span></summary>
+            <div class="doc" data-sample="is">
+              <h4 class="doc-title">How to Replace a Switch on a Hot-Swappable Mechanical Keyboard</h4>
+              <ul class="doc-facts">
+                <li><span>Time</span> <b>About 15 minutes</b></li>
+                <li><span>Skill level</span> <b>Beginner</b></li>
+                <li><span>Workspace</span> <b>Clean, flat, well-lit desk</b></li>
+              </ul>
+              <h5>Introduction</h5>
+              <p>With mechanical keyboards, you type on a row of switches underneath each keycap. A switch can be broken, it can stick, or it can have two keystrokes for the price of one, or you might just want a different feeling when you strike each key. On a hot-swappable keyboard, each switch has a socket that fits into a circuit board socket.</p>
+              <p>In this guide, I teach you how to pop off a key, extract an old switch, install a new switch, and test the fix. You don't have to be a hardware geek. Use a flat, quiet work space, like a desk, and keep this guide open next to the keyboard. Figure 1 illustrates the parts and terms here, and the Glossary defines them. This guide is for standard size keys, including letters, numbers, and arrow keys. It does not include keys that rest on a stabilizer (the spacebar, Enter, and Shift).</p>
+              <p>Read all six stages before you begin:</p>
+              <ol>
+                <li>Prepare the workspace and keyboard (about 5 minutes).</li>
+                <li>Remove the keycap (about 1 minute).</li>
+                <li>Remove the old switch (about 2 minutes).</li>
+                <li>Install the new switch (about 3 minutes).</li>
+                <li>Reattach the keycap (about 1 minute).</li>
+                <li>Test the new switch (about 2 minutes).</li>
+              </ol>
+              <figure><img src="assets/img/writing/switch-fig-1.png" width="1024" height="394" loading="lazy" alt="Side cut-away drawing of four keys showing the keycap, switch, plate, circuit board, stabilizer, and hot-swap socket."><figcaption><b>Figure 1:</b> Parts of a hot-swappable keyboard (side cut-away view) <i>Source: Generated using Google Gemini [1].</i></figcaption></figure>
+              <div class="doc-safety">
+                <h5>SAFETY INFORMATION</h5>
+                <ol>
+                  <li>Unplug the keyboard from the computer before you remove or install any switch. Swapping a switch on a powered keyboard can damage the circuit board.</li>
+                  <li>Touch a grounded metal object, such as a computer case, before you handle the circuit board. Static discharge can damage electronics.</li>
+                  <li>Pull keycaps and switches straight up. Twisting or tilting bends the metal pins or damages the socket.</li>
+                  <li>Never force a switch into a socket or install it at an angle.</li>
+                  <li>Keep keycaps, switches, and pins away from children and pets. These parts are small and sharp.</li>
+                </ol>
+              </div>
+              <h5>Gathering the Materials</h5>
+              <p>Gather the items below before you start. Figure 2 shows the main tools.</p>
+              <div class="doc-cols">
+                <div>
+                  <h6>Tools</h6>
+                  <ul><li>Keycap puller</li> <li>Switch puller</li> <li>Needle-nose tweezers</li> <li>Flashlight or phone light</li> <li>Small bowl or tray</li></ul>
+                </div>
+                <div>
+                  <h6>Supplies and equipment</h6>
+                  <ul><li>Hot-swappable keyboard with MX-style sockets</li> <li>Replacement switch (see Table 1)</li> <li>Soft cloth or mat</li> <li>USB cable for the keyboard</li> <li>Computer with a web browser</li></ul>
+                </div>
+              </div>
+              <figure><img src="assets/img/writing/switch-fig-2.png" width="649" height="187" loading="lazy" alt="Photo-style layout of a keyboard, keycap puller, switch puller, tweezers, bowl, soft cloth, and a single switch, each labeled."><figcaption><b>Figure 2:</b> Tools and materials (flashlight, USB cable, and computer not shown) <i>Source: Generated using Google Gemini [1], with duplicate label removed.</i></figcaption></figure>
+
+              <h5>Stage 1: Preparing the Workspace and Keyboard <small>Time: about 5 minutes</small></h5>
+              <p class="note note--caution"><b>Caution:</b> Use this guide only on a hot-swappable keyboard. If the keyboard has soldered switches, stop here. Removing a soldered switch requires different tools.</p>
+              <ol>
+                <li>Confirm that the keyboard is hot-swappable. Check the keyboard manual or product page for the word “hot-swappable.”</li>
+                <li>Unplug the USB cable from the keyboard. <p class="note note--result"><b>Result:</b> The keyboard lights turn off.</p></li>
+                <li>Place the keyboard on a soft cloth on a flat, well-lit surface.</li>
+                <li>Arrange the tools, the replacement switch, and the bowl within reach, as shown in Figure 2. <p class="note note--caution"><b>Caution:</b> Static discharge can damage the circuit board.</p></li>
+                <li>Touch a grounded metal object, such as a computer case.</li>
+                <li>Compare the replacement switch with the checks in Table 1. <p class="note note--tip"><b>Tip:</b> Keep the keyboard manual open. The manual lists the switch types that the keyboard supports.</p></li>
+              </ol>
+              <div class="doc-table" role="region" aria-label="Table 1, switch compatibility checklist" tabindex="0">
+                <table>
+                  <caption><b>Table 1:</b> Switch compatibility checklist</caption>
+                  <thead><tr><th scope="col">Check</th> <th scope="col">What to confirm</th> <th scope="col">Where to look</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Socket type</th> <td>The switch and the keyboard sockets are both MX-style.</td> <td>Keyboard manual; switch package</td></tr>
+                    <tr><th scope="row">Pin count</th> <td>The switch has a pin count that the keyboard supports (3-pin, 5-pin, or both).</td> <td>Keyboard manual; switch package</td></tr>
+                    <tr><th scope="row">Key position</th> <td>The key is a standard-size key, not the spacebar, Enter, or Shift.</td> <td>The keyboard</td></tr>
+                    <tr><th scope="row">Switch feel</th> <td>The switch is linear, tactile, or clicky, matching its neighbors or the feel you want.</td> <td>Switch package</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h5>Stage 2: Removing the Keycap <small>Time: about 1 minute</small></h5>
+              <ol>
+                <li>Locate the key to replace.</li>
+                <li>Slide the two wires of the keycap puller under opposite sides of the keycap, as shown in Figure 3. <p class="note note--caution"><b>Caution:</b> Pull straight up with steady force. Do not twist or tilt the keycap.</p></li>
+                <li>Pull the keycap straight up. <p class="note note--result"><b>Result:</b> The keycap comes off and exposes the switch stem, which has a small cross shape.</p></li>
+                <li>Place the keycap in the bowl.</li>
+              </ol>
+              <figure class="fig--small"><img src="assets/img/writing/switch-fig-3.png" width="507" height="404" loading="lazy" alt="Close-up photo of a wire keycap puller under a keycap, with a green arrow pointing straight up."><figcaption><b>Figure 3:</b> Keycap puller gripping a keycap; the arrow shows the straight-up pull <i>Source: Generated using Google Gemini [1].</i></figcaption></figure>
+
+              <h5>Stage 3: Removing the Old Switch <small>Time: about 2 minutes</small></h5>
+              <ol>
+                <li>Fit the two hooks of the switch puller onto opposite sides of the switch housing, as shown in Figure 4.
+                  <figure><img src="assets/img/writing/switch-fig-4.png" width="1704" height="809" loading="lazy" alt="Side-view drawing of a switch puller whose two hooks grip the switch housing, with labels and a green upward arrow."><figcaption><b>Figure 4:</b> Switch puller gripping opposite sides of the switch housing; the green arrow shows the straight-up pull <i>Source: Drawn with Gemini [2].</i></figcaption></figure></li>
+                <li>Squeeze the puller handles until the hooks grip the switch. <p class="note note--caution"><b>Caution:</b> Pull straight up. Twisting or tilting the switch bends the pins.</p></li>
+                <li>Pull the switch straight up. <p class="note note--result"><b>Result:</b> After slight resistance, the switch pops out of the plate and sockets.</p></li>
+                <li>Place the old switch in the bowl.</li>
+                <li>Shine the flashlight into the empty switch hole. <p class="note note--result"><b>Result:</b> Two metal sockets appear with nothing blocking them.</p></li>
+              </ol>
+
+              <h5>Stage 4: Installing the New Switch <small>Time: about 3 minutes</small></h5>
+              <ol>
+                <li>Hold the new switch with the metal pins facing down.</li>
+                <li>Inspect the two metal pins, as shown in Figure 5.
+                  <figure><img src="assets/img/writing/switch-fig-5.png" width="814" height="235" loading="lazy" alt="Left panel: diagram of straight pins aligned with hot-swap sockets. Right panel: photos of straight pins (correct) and a bent pin (incorrect)."><figcaption><b>Figure 5:</b> Switch pins aligned with the sockets (A), and a bent pin next to a straight pin (B) <i>Source: Generated using Google Gemini [1], with labels corrected.</i></figcaption></figure>
+                  <p class="note note--result"><b>Result:</b> Both pins are straight and the same length.</p>
+                  <p class="note note--caution"><b>Caution:</b> Never force a bent pin into a socket. If a pin will not straighten, use a different switch.</p></li>
+                <li>Straighten any bent pin with the needle-nose tweezers. Grip the pin near its base and bend it gently upright.</li>
+                <li>Turn the switch to face the same direction as the neighboring switches.</li>
+                <li>Align the two metal pins with the two sockets.
+                  <p class="note note--tip"><b>Tip:</b> Some switches also have plastic pegs beside the metal pins. Leave the pegs in place, and line up each peg with its hole in the circuit board.</p>
+                  <p class="note note--caution"><b>Caution:</b> Press straight down. Pressing at an angle bends the pins.</p></li>
+                <li>Press the switch straight down until it clicks, as shown in Figure 6.
+                  <figure><img src="assets/img/writing/switch-fig-6.png" width="807" height="233" loading="lazy" alt="Photo of a grid of switches seated in a metal plate, all at the same height."><figcaption><b>Figure 6:</b> A switch fully seated in the plate, level with its neighbors <i>Source: Generated using Google Gemini [1].</i></figcaption></figure>
+                  <p class="note note--result"><b>Result:</b> A soft click sounds, and the switch sits level with its neighbors.</p></li>
+              </ol>
+
+              <h5>Stage 5: Reattaching the Keycap <small>Time: about 1 minute</small></h5>
+              <ol>
+                <li>Take the keycap out of the bowl.</li>
+                <li>Align the cross-shaped hole under the keycap with the cross-shaped switch stem.</li>
+                <li>Press the keycap straight down until it stops. <p class="note note--result"><b>Result:</b> The keycap sits at the same height as the neighboring keycaps.</p></li>
+                <li>Press the key a few times.
+                  <p class="note note--result"><b>Result:</b> The key moves smoothly and springs back up.</p>
+                  <p class="note note--tip"><b>Tip:</b> If the key feels stuck, see Table 2 in Troubleshooting Common Problems.</p></li>
+              </ol>
+
+              <h5>Stage 6: Testing the New Switch <small>Time: about 2 minutes</small></h5>
+              <ol>
+                <li>Plug the USB cable into the keyboard and the computer.</li>
+                <li>Open a key-test web page in a web browser. <p class="note note--tip"><b>Tip:</b> Search the web for “keyboard tester” and open any free result.</p></li>
+                <li>Press the new key once, as shown in Figure 7.
+                  <figure><img src="assets/img/writing/switch-fig-7.png" width="795" height="229" loading="lazy" alt="Screenshot of an online keyboard tester with one key highlighted in green and the key listed in a log."><figcaption><b>Figure 7:</b> A key-test page highlighting the key that was pressed <i>Source: Generated using Google Gemini [1], with extra highlight removed.</i></figcaption></figure>
+                  <p class="note note--result"><b>Result:</b> The matching key highlights on the screen.</p></li>
+                <li>Press the new key five more times. <p class="note note--result"><b>Result:</b> The key highlights every time, with no repeated or missed presses.</p></li>
+              </ol>
+              <p><b>Your switch is now replaced.</b> To replace more switches, unplug the keyboard, repeat Stages 2 through 5 for each key, and then test all the new keys together. If a problem occurs, see Troubleshooting Common Problems.</p>
+
+              <h5>Troubleshooting Common Problems</h5>
+              <p class="note note--caution"><b>Caution:</b> Unplug the keyboard before you apply any fix that involves removing a switch.</p>
+              <div class="doc-table" role="region" aria-label="Table 2, troubleshooting guide" tabindex="0">
+                <table>
+                  <caption><b>Table 2:</b> Troubleshooting guide</caption>
+                  <thead><tr><th scope="col">Problem</th> <th scope="col">Likely cause</th> <th scope="col">Fix</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">The key does not highlight in the key test</th> <td>A pin is bent or is not fully in its socket.</td> <td>Unplug the keyboard, remove the switch, straighten the pins, and reinstall the switch (see Stage 4).</td></tr>
+                    <tr><th scope="row">No keys respond</th> <td>The USB cable is loose.</td> <td>Press the cable firmly into the keyboard and the computer, or try a different USB port.</td></tr>
+                    <tr><th scope="row">The switch does not sit level with its neighbors</th> <td>The switch faces the wrong way, or a pin is bent.</td> <td>Unplug the keyboard, pull the switch straight up, check the pins, and press the switch down again.</td></tr>
+                    <tr><th scope="row">A pin is bent and will not straighten</th> <td>The pin was twisted during removal or forced into the socket.</td> <td>Discard the switch and install a new one.</td></tr>
+                    <tr><th scope="row">A pin breaks off</th> <td>The switch was pulled at an angle or forced.</td> <td>Discard the switch. Shine a flashlight into the socket, and remove any broken piece with the tweezers before you install a new switch.</td></tr>
+                    <tr><th scope="row">The keycap wobbles or sticks</th> <td>The keycap is not fully pressed onto the stem.</td> <td>Pull the keycap off and press it straight down until it stops.</td></tr>
+                    <tr><th scope="row">The new key feels different from its neighbors</th> <td>The replacement switch has a different feel (linear, tactile, or clicky).</td> <td>No repair is needed. For an exact match, install a switch of the same type.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h5>Glossary</h5>
+              <ul class="doc-glossary">
+                <li><b>Circuit board:</b> The board under the plate that holds the sockets and connects every switch to the computer.</li>
+                <li><b>Hot-swappable:</b> Describes a keyboard whose switches plug into sockets, so you can replace a switch without soldering.</li>
+                <li><b>Key test:</b> A web page that shows which key you press.</li>
+                <li><b>Keycap:</b> The plastic cover you press with a finger.</li>
+                <li><b>Linear, tactile, clicky:</b> The three common switch feels. A linear switch presses smoothly, a tactile switch has a small bump, and a clicky switch has a bump and an audible click.</li>
+                <li><b>MX-style:</b> A widely used switch design, named after the Cherry MX switch, that fits MX-style sockets.</li>
+                <li><b>Pin:</b> A thin metal prong on the bottom of a switch that plugs into a socket.</li>
+                <li><b>Pin count:</b> The number of prongs and pegs under a switch: three (two metal pins and one peg) or five (two metal pins and three pegs).</li>
+                <li><b>Plastic peg:</b> A small plastic post on the bottom of a switch that fits a hole in the circuit board and keeps the switch aligned.</li>
+                <li><b>Plate:</b> The metal or plastic sheet that holds the switches in place.</li>
+                <li><b>Socket:</b> The metal opening on the circuit board that holds a pin.</li>
+                <li><b>Stabilizer:</b> A metal and plastic part that keeps large keys, such as the spacebar, level.</li>
+                <li><b>Switch:</b> The part under the keycap that registers each keystroke.</li>
+                <li><b>Switch housing:</b> The plastic body of a switch, which the switch puller grips.</li>
+                <li><b>Switch stem:</b> The small cross-shaped post on top of a switch that the keycap fits onto.</li>
+              </ul>
+              <h5>References</h5>
+              <p class="ref">[1] Google Gemini, “Photographs, diagrams, and a screenshot of a hot-swappable mechanical keyboard and its switches,” AI visual generator, prompted by S. Pandita, Oct. 2026.</p>
+              <p class="ref">[2] Google Gemini, “Side-view diagram of a switch puller removing a switch,” AI visual generator, prompted by S. Pandita, Nov. 2026.</p>
+            </div>
+            <p class="sample-end"><a href="#instruction-set">Back to the reflection ↑</a></p>
+          </details>
+        </article>
+
+        <article class="writing writing--sample" id="document-redesign">
+          <div class="spine">
+            <span class="kind">Document redesign</span>
+            <div class="meta"><b>Sample 3 of 4</b>ENG 202C · Fall 2026</div>
+          </div>
+          <div class="body">
+            <h3>Hands on the Handles: A 13-Page Manual Redesigned as One Poster</h3>
+            <section class="reflection" aria-labelledby="refl-3">
+              <h4 id="refl-3">Reflection</h4>
+              <dl>
+                <div><dt>Why I chose it</dt><dd>The other samples show me adding explanation. This one shows me taking it away. The hard part was deciding what to leave out, and the memo lets you see the reasoning behind each cut, not just the result.</dd></div>
+                <div><dt>What it is</dt><dd>A one-page, 11 × 17-inch poster for the crew that runs manual tongs on a drilling rig, condensed from BVM Corporation's 13-page maintenance manual, with the memo that explains my decisions.</dd></div>
+                <div><dt>What it shows</dt><dd>I can work out who a document is for and cut what that reader doesn't need. The manual's 23 mixed steps became eight in order plus a separate "Never" list, and the footer says what the poster leaves out so nobody mistakes it for the full procedure.</dd></div>
+              </dl>
+            </section>
+            <div class="btn-row"><a class="btn btn--small" href="assets/docs/Document_Redesign_Rig_Floor_Poster.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <details class="sample">
+            <summary><span class="sample-open">Read the full memo and poster here</span><span class="sample-close">Close the memo and poster</span></summary>
+            <div class="doc" data-sample="rd">
+              <h4 class="doc-title">Memo</h4>
+              <p class="doc-memo"><b>To:</b> Professor Sidore<br> <b>From:</b> Sawan Pandita<br> <b>Subject:</b> Decisions and reasoning for my redesign of the BVM manual tongs maintenance manual<br> <b>Date:</b> November 22, 2026</p>
+              <p>This memo explains the changes I made in redesigning the BVM Corporation maintenance manual for manual tongs, and my reasons for each one.</p>
+              <h5>Summary</h5>
+              <p>Here in this document, what I did was that I turned a 13-page maintenance manual into a one-page, 11 × 17-inch poster meant to hang in the doghouse, the crew’s shelter on the rig floor. The manual tries to serve everyone at once: the floorhands who run the tongs, the mechanics who repair them, the certified inspectors who test them, and the company’s legal team. I kept only what the floor crew does with the tongs every day (check them, hang and balance them, and run them in the right order) and arranged it so the most important safety rule is the first thing anyone sees.</p>
+              <h5>Discussion of decision making</h5>
+              <p>My first decision was who the poster was for. I assumed the reader is a floorhand who has already been trained and knows rig procedures but needs reminders while working, often wearing gloves and standing a few feet from the wall. That ruled out most of the manual. The dimension tables, wear tolerances, magnetic particle inspection criteria and assembly steps are used in the shop, not on the floor, so I left them in the full manual and said so in the poster’s footer.</p>
+              <p>I chose “Hands on the handles.” as the headline because it is the rule the manual repeats most and buries deepest. It appears in the safety caution on page 1, in seven of the 23 operating steps, and again in the warnings on page 6, worded a little differently each time, so a reader could take it as several small rules instead of one big one. Putting it at the top in the largest type, with its three specifics underneath, means someone who reads nothing else still gets the rule most likely to prevent an injury.</p>
+              <p>The manual’s 23 operating steps are a single numbered list that mixes the actual sequence with general rules such as “Always be aware of snub lines.” I separated the two. The eight actions that happen in a fixed order became numbered tiles under “Make up or break out, in this order,” and the prohibitions moved to a separate “Never” box. Keeping all 23 as one list, even in larger type, would have filled half the poster and still hidden the order. I shaded the four steps where hands come near pinch points in yellow to tie them back to the headline, and I kept a simplified version of the manual’s torque diagram because the 90-degree pull is easier to see than to read about.</p>
+              <p>Pages 3 and 4 of the manual are two tables covering 14 tong configurations and 54 lug jaws, but a crew member at one station only needs one number from them: the torque limit for the tong in front of them. Instead of reprinting the tables, I added a “Rated for the job?” strip with blanks for the tong type, lug jaw number and maximum torque, which the crew can fill in with a marker on a laminated copy. I borrowed this idea from the blank part number and serial number lines at the top of the manual. The note beside the blanks carries the one warning from those pages that matters on the floor: some lug jaws are rated lower than the tong, so the lower number is the real limit.</p>
+              <p>The sections follow the order of a shift: check the tong, hang and balance it, run the connection, and know when to stop. The daily check is laid out as checkboxes because that is how it gets used, and the “Tag it out” box collects every condition that takes a tong out of service, which the manual spreads across its warnings, inspection section and troubleshooting table. I used safety yellow, black and red because crews already read those colors as caution and danger, and I gave the yellow tiles a black border so they still stand out if the poster is printed in black and white.</p>
+              <p>I also rewrote the manual’s sentences, not just its layout. Each instruction on the poster is a short imperative with one action (“Hang it. Balance it. Rig the lines.”), and where the reason prevents a mistake I kept it next to the instruction, as in “Some lug jaws are rated lower than the lever says. Use the lower number.” These choices follow the conventions for instructions: numbered steps where order matters, checkboxes for a repeated check, warnings placed beside the step they apply to, and a graphic for the one idea that is easier to see than to read. One consistent type style and the same bordered box for every section make the poster read as one document, so a crew member only has to learn where to look once.</p>
+              <p>Because a poster could be mistaken for the full procedure, I treated what I left out as an ethical question and not only a space problem. The footer credits the source, lists what the poster omits (specifications, semi-annual and annual inspections, MPI, wear limits, load testing and assembly), and sends readers to the full manual. I kept every prohibition and every tag-out condition so that nothing I cut makes an unsafe action look acceptable. Because the poster is built from BVM’s content, a company version would need BVM’s review and approval before it hung on a rig floor.</p>
+              <p>The main tradeoff is that the “Rated for the job?” strip only works if the crew fills it in, so the poster is best used as a laminated copy. If I revised it again, I would test it with floor crews, because my choices about audience and reading distance are assumptions, not observations.</p>
+              <figure class="doc-poster" data-skip><a href="assets/img/writing/tongs-poster.jpg" target="_blank" rel="noopener"><img src="assets/img/writing/tongs-poster.jpg" width="1294" height="2000" loading="lazy" alt="The finished poster, headed Hands on the handles, in safety yellow, black and red. Sections: Rated for the job, a daily checklist, hang and balance it with a 90-degree line-pull diagram, eight numbered steps to make up or break out with four shaded yellow near pinch points, and three boxes titled Never, Quick fixes and Tag it out."></a><figcaption>The redesigned poster. <a href="assets/img/writing/tongs-poster.jpg" target="_blank" rel="noopener">Open it full size ↗</a></figcaption></figure>
+              <details class="poster-text" data-skip>
+                <summary>Read the poster as text</summary>
+                <p>BVM manual tongs · Rig floor quick reference<br>PPE: hard hat · safety glasses · gloves</p>
+                <h5>Hands on the handles.</h5>
+                <ul>
+                  <li>Open, close and bite the tong by its handles only.</li>
+                  <li>Keep thumbs and fingers off the top of the handles.</li>
+                  <li>Never put a hand or arm between the tong and the tool joint.</li>
+                </ul>
+                <h5>Rated for the job?</h5>
+                <p>Blanks to fill in: tong type, lug jaw no., max torque (ft-lb).</p>
+                <p>Some lug jaws are rated lower than the lever says. Use the lower number. New lug jaw? Check again.</p>
+                <h5>1. Check it <small>Every day it is in use · API RP 8B, Category II</small></h5>
+                <ul>
+                  <li>Latch seats on the lug-jaw lugs and touches nothing else under torque.</li>
+                  <li>Hinge pins and bores not worn: try to move the jaws up and down from the lever.</li>
+                  <li>No worn, damaged, loose or missing parts.</li>
+                  <li>Every pin, bolt and nut locked: cotter pins, lock tabs, roll pins, snap rings.</li>
+                  <li>Dies brushed clean and checked for wear.</li>
+                  <li>Greased: lithium-based EP grease, No. 1 or No. 2.</li>
+                  <li><b>No visible cracks.</b></li>
+                  <li>No corrosion.</li>
+                </ul>
+                <p><b>Found a crack? Stop. Tag the tong out.</b></p>
+                <h5>2. Hang and balance it</h5>
+                <p><b>Hang it.</b> Support line to the hanger eye, as close to the center of the rotary table as you can.</p>
+                <p><b>Balance it.</b> Jaws open and empty: level it lever-to-latch and side-to-side with the hanger bolt and balancing screw. The long jaw sits about 1 in. lower than the short jaw. Balance the counterweight bucket too.</p>
+                <p><b>Rig the lines.</b> Pull line to the end of the lever. Add a backup line rated for the tong’s torque, every time.</p>
+                <p><b>Pull at 90°.</b> Torque = lever length × line pull, but only when the line is square to the lever. Watch the snub lines; with several lines, put a torque gauge on the snub line.</p>
+                <h5>3. Make up or break out, in this order</h5>
+                <ol>
+                  <li><b>Stop the pipe.</b> Set it in the slips before any tong goes on.</li>
+                  <li><b>Backup tong first.</b> The bottom (stationary) tong goes on first, by its handles. <i>Hands near pinch points.</i></li>
+                  <li><b>Top tong next.</b> By its handles only. <i>Hands near pinch points.</i></li>
+                  <li><b>On the tool joint.</b> Not on the hard band. Not on the tube.</li>
+                  <li><b>Set the bite.</b> Hands stay in the handles while the tong bites. <i>Hands near pinch points.</i></li>
+                  <li><b>Clear and pull.</b> Out of the swing path and the driller’s view. High torque: clear the rotary.</li>
+                  <li><b>Bottom off first.</b> Push the bottom tong’s lever arm to unlatch it, then the top. <i>Hands near pinch points.</i></li>
+                  <li><b>Tie them back.</b> Out of the way whenever they’re not in use.</li>
+                </ol>
+                <h5>Never</h5>
+                <ul>
+                  <li>Use a tong or lug jaw rated below the job’s torque.</li>
+                  <li>Stand in the swing path, or on the tongs above the rig floor.</li>
+                  <li>Hang extra weight outside the counterweight bucket.</li>
+                  <li>Weld or machine a tong in the field.</li>
+                  <li>Use it below −4 °F or above 150 °F.</li>
+                </ul>
+                <h5>Quick fixes</h5>
+                <p><b>Won’t bite?</b> Worn dies, jaws dressed for the wrong size, or assembled wrong.</p>
+                <p><b>Won’t hang level?</b> Adjust the balancing bolt or the hanger adjustment screw.</p>
+                <p><b>Changing dies?</b> Eye protection on. New cotter pins every time.</p>
+                <p><b>Need break-out?</b> Remove the hanger and turn the whole tong over.</p>
+                <h5>Tag it out</h5>
+                <p>Take it out of service if you find:</p>
+                <ul>
+                  <li><b>Any crack</b></li>
+                  <li>A field weld or non-BVM repair</li>
+                  <li>Bent pins or sheared pin heads</li>
+                  <li>Elongated holes</li>
+                  <li>Jaws that won’t open or parts that bind</li>
+                </ul>
+                <p><b>Send it to a BVM authorized repair facility.</b></p>
+                <p class="small muted">Condensed from BVM Corporation Maintenance Manual EN D 026 Rev C, Manual Tongs (types AAX, B, C, DB, H, LF, MS, SDD). Specifications, semi-annual and annual inspections, MPI, wear limits, load testing and assembly: see the full manual.</p>
+              </details>
+            </div>
+            <p class="sample-end"><a href="#document-redesign">Back to the reflection ↑</a></p>
+          </details>
+        </article>
+
+        <article class="writing writing--sample" id="brief">
+          <div class="spine">
+            <span class="kind">Research brief</span>
+            <div class="meta"><b>Sample 4 of 4</b>DS340W · Fall 2026</div>
+          </div>
+          <div class="body">
+            <h3>Research Paper Brief: Conformalized Graph Learning for Molecular ADMET Property Prediction</h3>
+            <section class="reflection" aria-labelledby="refl-4">
+              <h4 id="refl-4">Reflection</h4>
+              <dl>
+                <div><dt>Why I chose it</dt><dd>It's the sample closest to my own field. Reading a dense paper, working out what it claims and deciding how far to believe it is everyday work for a data scientist, and this shows how I do it.</dd></div>
+                <div><dt>What it is</dt><dd>A two-page brief, written to the course template, on a 2024 paper about putting trustworthy error ranges around drug-property predictions. The paper is by Peiyao Li and five co-authors; I wrote only the brief.</dd></div>
+                <div><dt>What it shows</dt><dd>I can summarize technical work and judge it. The Pros and Cons section questions the paper's own claims, such as accuracy gains that are mostly within noise and coverage that drops on unfamiliar molecules, and then says what I would test next.</dd></div>
+              </dl>
+            </section>
+            <div class="btn-row"><a class="btn btn--small" href="assets/docs/Research_Paper_Brief.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <details class="sample">
+            <summary><span class="sample-open">Read the full brief here</span><span class="sample-close">Close the brief</span></summary>
+            <div class="doc" data-sample="rb">
+              <h4 class="doc-title">Conformalized Graph Learning for Molecular ADMET Property Prediction and Reliable Uncertainty Quantification</h4>
+              <p class="doc-memo"><b>Paper authors:</b> Peiyao Li, Lan Hua, Zhechao Ma, Wenbo Hu, Ye Liu, and Jun Zhu (J. Chem. Inf. Model. 2024, 64(23), 8705–8717)<br> <b>Brief written by:</b> Sawan Pandita, DS 340W Section 002, Team 5 <a href="https://doi.org/10.1021/acs.jcim.4c01139" target="_blank" rel="noopener">https://doi.org/10.1021/acs.jcim.4c01139</a></p>
+              <h5>Abstract</h5>
+              <p>This paper introduces conformalized fusion regression (CFR), a graph neural network (GNN) that predicts the ADMET (absorption, distribution, metabolism, excretion, and toxicity) properties of a candidate drug as well as providing a prediction interval for each compound instead of a single number. The authors built it because around 90% of drug candidates fail in clinical trials, often due to PK or safety issues, so pharma screen drugs with models. A prediction is only useful if you know how far to trust it, especially for molecules unlike anything the model has seen.</p>
+              <p>CFR uses a directed message-passing network trained on a weighted mean and quantile loss, then applies two conformal techniques and averages the intervals. It was tested on eight ADMET data sets against Monte Carlo Dropout, deep ensembles, and other conformal and quantile methods. CFR performed on par with or better than its competitors, gave the lowest calibration error of six out of the eight random-split data sets, and provided the tightest, or second tightest, intervals. They conclude that it is a straightforward method for quantification of uncertainty, though additional data are required.</p>
+              <h5>Introduction</h5>
+              <p>GNNs have been shown to outperform traditional QSAR methods for ADMET prediction, however, they are severely limited by the quality of training data and ADMET data, as we've seen, is often noisy. The key question is: How do we know when to believe the prediction? Everything out there has limitations: applicability-domain checks need a threshold, Bayesian approaches assume some distribution, ensembles cost too much to train.</p>
+              <p>Motivation section: Introduces UQ: reviews key UQ methods, CFR is stated, then CFR is benchmarked with the conclusion that conformal intervals derived from a joint mean-quantile model can achieve near the target coverage and be somewhat tight. Can we fill in a missing piece: conformal prediction has not been benchmarked against various other types of UQ on ADMET tasks, and its exchangeability assumption can be questionable for graph data? For a data scientist, we learned how to add coverage guarantees to a deep model; for a drug discovery researcher, the paper tells you which compounds to pick for further experimental validation and lends support to the FDA's demand for more transparent and reliable AI.</p>
+              <h5>Literature Review</h5>
+              <p>The paper is based on two ideas: the divide between aleatoric (non-systematic) and epistemic (systematic) uncertainty from Kendall and Gal and conformal prediction (Vovk et al.; Shafer and Vovk). Conformal prediction makes no distributional assumptions and guarantees coverage. They review and identify the weakness of existing UQ methods: applicability-domain analysis depends on fixed thresholds; Bayesian neural networks and MC-Dropout assume strong prior assumptions; deep ensembles are a competitive baseline (Scalia et al.) but more expensive; evidential deep learning requires more tuning; and post-hoc calibration simply adds post-hoc calibration of the model outputs.</p>
+              <p>Conformal prediction has been used for toxicity classification (Zhang et al.) and on graphs (Huang et al.). Conformalized quantile regression (Romano et al.) is the closest method to CFR.</p>
+              <p>What was lacking was a comparison on ADMET and how to get tighter intervals without losing coverage.</p>
+              <h5>Research Question(s)</h5>
+              <p>Can a GNN trained by means of a joint mean-quantile loss and two composite conformal prediction methods make well-calibrated (valid but tight error bound) ADMET predictions, even on difficult out-of-domain-mimicking scaffold splits biased by chemistry, better than existing state-of-the-art UQ methods?</p>
+              <h5>Methodology</h5>
+              <p>The paper's authors used 8 endpoints (LogS, LogD, Log Papp, hPPB, VDss, CYP3A4, RLM, and LD50) extracted mainly from public sources with a fixed set of CYP3A4 taken from Pub Chem manually. Structures were prepared by standardization and filtering metals, mixtures, and molecules larger than 1000 Da. Data was split in two ways (random, and scaffold-based, where structurally dissimilar molecules go into the test set) with 80/10/10 proportions for both. Experiments were run on 10 random seeds with the defaults used in Chemprop.</p>
+              <p>Their model is D-MPNN with 200 RDKit descriptors concatenated to a node feature vector feeding 2-layer neural network with mean and quantiles as output. Loss: MSE + quantile loss. They leave out a calibration set for the conformal step, then use the residual to estimate two nonconformity measures: one based on the residual relative to the size of the quantile interval, the other based on the position of the true value relative to the predicted intervals. Each gives an interval, the final takes the mean of the two intervals. They compare with plain D-MPNN, MC-dropout, 5-model deep ensemble, CQR, CRR, SQR, DJMQR, isotonic regression. Metrics: accuracy MSE, MDAE, calibration MACE, miscalibration area, interval quality PICP, MPIW, CWC, T-tests.</p>
+              <h5>Findings</h5>
+              <p>On accuracy, CFR had lowest MDAE on 6/8 of the random split datasets, and 5/8 of the scaffold split datasets (again, though, the differences are very slight, for example, on Log Papp, MDAE for CFR was 0.309 compared to 0.316 for the ensemble; and on calibration, lowest MACE for CFR on 6/8 random split datasets; miscalibration area on Log S for CFR 0.016 compared to 0.185 for Dropout, and 0.043 for the ensemble (see below, on some datasets, for example, on scaffold splits, CFR was sometimes beaten by the ensemble but always beat Dropout)).</p>
+              <p>Interval quality at α = 0.1, CFR was close to 90% for random splits (0.88-0.91) and higher CWC than Dropout and the ensemble at every data set (say 0.791 on LogS, 0.790 on LD50). Dropout was much lower on CWC (0.42-0.57). These were consistent with conformal theory in that coverage was guaranteed with no distributional assumption, and they confirmed Scalia et al. (2020)'s statement that ensembles are a reasonable baseline. Compared to CRR, CFR had consistently narrower intervals at most data sets; in comparison to CQR, the minuscule differences in CWC were negligible, and CQR was better on a handful (LogD).</p>
+              <h5>Conclusions and Recommendations</h5>
+              <p>What's this good for? CFR provides an easy way to turn a GNN's point predictions into human-relatable intervals, for example, a drug discovery team could use interval width to identify compounds they should advance versus those they should reference for expensive lab testing, or, say, an agency like the FDA might want a standard way to report UQ (coverage, width, and CWC) in AI/ML submissions.</p>
+              <p>The researchers conclude their method requires larger, more diverse data sets before it can go live.</p>
+              <h5>Pros and Cons</h5>
+              <p>The strengths are the wide benchmark (8 endpoints, 2 split types, 10 seeds), the fact that one model does prediction and interval, no distributional assumptions, public code. The weaknesses are the small gains in accuracy are generally within noise, the mean of the two intervals is heuristic so the formal conformal guarantee is not proven, the exchangeability assumption does not hold under scaffold splits (coverage decreases: VDss 0.854). Dropout is claimed to overestimate uncertainty but the 0.465 coverage and calibration curves prove otherwise, and the Bonferroni correction is described but not used.</p>
+              <p>If I were to do this again, I would test weighted/adaptive conformal for scaffold shift, report coverage within the scaffold groups and interval width bins, include evidential deep learning as a baseline, test other weights for combining the two intervals, and test with an external time-split test set. I would also test pairing the conformal layer with the automating GNN search from our second parent paper Auto-GNN-UQ.</p>
+            </div>
+            <p class="sample-end"><a href="#brief">Back to the reflection ↑</a></p>
+          </details>
+        </article>
+
+        <div class="samples-head samples-head--more">
+          <h2>Research I've <em>co-written.</em></h2>
+          <p>Two longer team pieces, published on arXiv and GitHub.</p>
+        </div>
+        <!-- ===== ENG 202C writing samples (temporary): end ===== -->
+
         <article class="writing reveal" id="paper">
           <div class="spine">
             <span class="kind">Research paper</span>
@@ -94,39 +524,6 @@
           </div>
         </article>
 
-        <article class="writing reveal" id="brief">
-          <div class="spine">
-            <span class="kind">Research brief</span>
-            <div class="meta"><b>2-page paper brief</b>DS340W · Fall 2026</div>
-          </div>
-          <div class="body">
-            <h3>Research Paper Brief</h3>
-            <p class="muted small">A two-page summary of one of our project's parent papers, written to the course template</p>
-            <dl>
-              <div><dt>What it is</dt><dd>A condensed brief of a dense technical paper: its problem, method, results and limits, in two pages.</dd></div>
-              <div><dt>Written for</dt><dd>Teammates and readers who need to know whether a paper matters to them, without reading all of it.</dd></div>
-              <div><dt>What it shows</dt><dd>I can turn dense research into clear, short prose, which is most of the job when you're explaining models to people who didn't build them.</dd></div>
-            </dl>
-            <div class="btn-row"><a class="btn btn--small" href="assets/docs/Research_Paper_Brief.pdf" data-doc="PDF coming soon">Read the brief (PDF)</a></div>
-          </div>
-        </article>
-
-        <article class="writing reveal" id="fingerprint-report">
-          <div class="spine">
-            <span class="kind">Project report</span>
-            <div class="meta"><b>Team report</b>Fall 2026</div>
-          </div>
-          <div class="body">
-            <h3>LLM Fingerprinting: Which Model Wrote This?</h3>
-            <p class="muted small">Team project report · CNN and BiLSTM classifiers on LMSYS-Chat-1M</p>
-            <dl>
-              <div><dt>What it is</dt><dd>Our report on classifying which family of large language model produced a piece of text.</dd></div>
-              <div><dt>Written for</dt><dd>A technical audience comparing deep-learning approaches to a fast-moving NLP problem.</dd></div>
-              <div><dt>What it shows</dt><dd>I can explain model design choices and compare architectures in writing, not just in code.</dd></div>
-            </dl>
-            <div class="btn-row"><a class="btn btn--small" href="assets/docs/LLM_Fingerprinting_Report.pdf" data-doc="Report coming soon">Read the report (PDF)</a><a class="btn btn--small btn--ghost" href="projects.html#fingerprint">Project card →</a></div>
-          </div>
-        </article>
         <p class="small muted"><a href="#top">Back to top ↑</a></p>
       </div>
     </section>
