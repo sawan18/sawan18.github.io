@@ -2,6 +2,10 @@
 
 Plain HTML, CSS and a little JavaScript. No build step: open `index.html` in a browser to preview.
 
+## After changing the CSS or JavaScript
+
+Every page loads `style.css?v=...` and `main.js?v=...`. When you change one of those files, change its `v` value on all six pages. Otherwise returning visitors can get the new page with an old saved stylesheet.
+
 ## Add your photos (exact file names)
 
 Put these in `assets/img/`. Until a photo is there, the site shows a navy placeholder instead of a broken image.
