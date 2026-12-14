@@ -39,7 +39,7 @@ Logos show in grayscale and turn to full color on hover, so dark or colored vers
 Put these in `assets/docs/`. Until a file is there, its button says "coming soon" instead of linking to a dead page.
 
 - `Research_Paper_Brief.pdf`: a DS340W Research Paper Brief
-- `LLM_Fingerprinting_Report.pdf`: the LLM Fingerprinting team report
+- `LLM_Fingerprinting_Report.pdf`: the LLM Fingerprinting team report. Nothing links to it yet, so after adding it, add a button to that card in `projects.html`
 - `Sawan_Pandita_Resume.pdf`: already included; replace it whenever your resume changes
 
 ## Publish on GitHub Pages

@@ -297,7 +297,7 @@ a:hover .arrow { transform: translateX(3px); }
 @media (max-width: 760px) { .writing { grid-template-columns: 1fr; } .writing .spine { min-height: 120px; } }
 
 /* ---------- contact ---------- */
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
 .contact-card { display: block; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
 .contact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: inherit; }
 .contact-card .label { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
@@ -882,6 +882,8 @@ html:active-view-transition-type(back)::view-transition-new(root) { z-index: 1; 
 .doc figcaption { margin-top: .6rem; font-size: .88rem; line-height: 1.5; color: var(--muted); text-align: center; text-wrap: balance; }
 .doc figcaption b { color: var(--ink-2); }
 .doc-memo { line-height: 1.8; }
+.doc .eq { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.1rem 0; padding-left: clamp(0rem, 8vw, 5rem); }
+.doc .fig--paper { max-width: 36rem; } .doc .fig--paper img { mix-blend-mode: multiply; }
 .doc .ref { padding-left: 1.9rem; text-indent: -1.9rem; font-size: .94rem; }
 .doc-poster a { display: block; } .doc-poster figcaption a { display: inline; }
 .doc-poster img { border: 1px solid var(--line); }
