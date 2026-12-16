@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3fb37a65">
+  <link rel="stylesheet" href="assets/css/style.css?v=668dd75b">
   <script>
     // Page turns between chapters: going to an earlier chapter turns the page back
     addEventListener('pagereveal', function (e) {
@@ -86,10 +86,11 @@
       </div>
     </section>
 
-    <section class="board" aria-label="Highlights: IBM, Prolaio, Reality AI Lab, arXiv author, graduating May 2027, Nittany Data Lab executive board, Penn State Cricket at Nationals">
+    <section class="board" aria-label="Highlights: IBM, Prolaio, arXiv author, Nittany Data Lab, Penn State Cricket at Nationals">
       <div class="board-track" aria-hidden="true">
-        <ul class="board-run"><li>IBM</li><li class="ball"></li><li>Prolaio</li><li class="ball"></li><li>Reality AI Lab</li><li class="ball"></li><li class="it">arXiv author</li><li class="ball"></li><li class="it">Graduating May 2027</li><li class="ball"></li><li>Nittany Data Lab E-Board</li><li class="ball"></li><li>Penn State Cricket</li><li class="ball"></li><li class="it">Nationals</li><li class="ball"></li></ul>
-        <ul class="board-run"><li>IBM</li><li class="ball"></li><li>Prolaio</li><li class="ball"></li><li>Reality AI Lab</li><li class="ball"></li><li class="it">arXiv author</li><li class="ball"></li><li class="it">Graduating May 2027</li><li class="ball"></li><li>Nittany Data Lab E-Board</li><li class="ball"></li><li>Penn State Cricket</li><li class="ball"></li><li class="it">Nationals</li><li class="ball"></li></ul>
+        <ul class="board-run"><li class="mark"><img class="logo" src="assets/img/logos/ibm-white.svg" data-wordmark="IBM" alt="" width="58" height="23"></li><li class="ball"></li><li class="mark mark--prolaio"><img class="logo" src="assets/img/logos/prolaio-white.svg" data-wordmark="Prolaio" alt="" width="714" height="190"></li><li class="ball"></li><li class="it">arXiv author</li><li class="ball"></li><li>Nittany Data Lab</li><li class="ball"></li><li>Penn State Cricket</li><li class="ball"></li><li class="it">Nationals</li><li class="ball"></li></ul>
+        <ul class="board-run"><li class="mark"><img class="logo" src="assets/img/logos/ibm-white.svg" data-wordmark="IBM" alt="" width="58" height="23"></li><li class="ball"></li><li class="mark mark--prolaio"><img class="logo" src="assets/img/logos/prolaio-white.svg" data-wordmark="Prolaio" alt="" width="714" height="190"></li><li class="ball"></li><li class="it">arXiv author</li><li class="ball"></li><li>Nittany Data Lab</li><li class="ball"></li><li>Penn State Cricket</li><li class="ball"></li><li class="it">Nationals</li><li class="ball"></li></ul>
+        <ul class="board-run"><li class="mark"><img class="logo" src="assets/img/logos/ibm-white.svg" data-wordmark="IBM" alt="" width="58" height="23"></li><li class="ball"></li><li class="mark mark--prolaio"><img class="logo" src="assets/img/logos/prolaio-white.svg" data-wordmark="Prolaio" alt="" width="714" height="190"></li><li class="ball"></li><li class="it">arXiv author</li><li class="ball"></li><li>Nittany Data Lab</li><li class="ball"></li><li>Penn State Cricket</li><li class="ball"></li><li class="it">Nationals</li><li class="ball"></li></ul>
       </div>
     </section>
 
@@ -112,7 +113,7 @@
             <li><a href="projects.html#drift"><span class="k">Shipped to production</span><span class="v"><b>IBM.</b> An ML client-health pipeline over 40 signals, deployed on OpenShift with 249 tests.</span><span class="go" aria-hidden="true">→</span></a></li>
             <li><a href="resume.html#experience"><span class="k">Shipped into hospitals</span><span class="v"><b>Prolaio, a Kardigan company.</b> A patient intake platform used by hospitals in Cook County and Naperville.</span><span class="go" aria-hidden="true">→</span></a></li>
             <li><a href="writing.html#paper"><span class="k">Published</span><span class="v"><b>arXiv 2026, second author.</b> A self-repair pipeline that cut DeepSeek-Coder-1.3B's security vulnerabilities by 96%.</span><span class="go" aria-hidden="true">→</span></a></li>
-            <li><a href="projects.html#cricketdata"><span class="k">Leads</span><span class="v"><b>Nittany Data Lab E-Board.</b> Leading cross-functional projects, including Penn State Cricket analytics.</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="projects.html#cricketdata"><span class="k">Leads</span><span class="v"><b>Nittany Data Lab.</b> Leading cross-functional projects, including Penn State Cricket analytics.</span><span class="go" aria-hidden="true">→</span></a></li>
             <li><a href="resume.html#skills"><span class="k">Builds with</span><span class="v"><b>Python · PyTorch · SQL</b> · watsonx · Kafka · Docker &amp; Kubernetes · GCP</span><span class="go" aria-hidden="true">→</span></a></li>
             <li><a href="about.html#off-the-field"><span class="k">Competes</span><span class="v"><b>Penn State Cricket.</b> Qualified for Nationals; trained at the Karnataka Youth Cricket Academy.</span><span class="go" aria-hidden="true">→</span></a></li>
           </ul>
@@ -201,8 +202,8 @@
               <p class="rh">Editor's note</p>
               <h3 class="pg-h">Editor's note</h3>
               <p class="pg-stand">Data science was everywhere I already looked.</p>
-              <p class="dropcap">Sports, media, agriculture, healthcare, finance: every field I was curious about ran on data. Then I started reading books that connected the pieces, and data science became the thread tying them together. It's the science of working with uncertainty.</p>
-              <p>Across my work, one question keeps coming up: when should you believe a model? Building one is half the job. Knowing when to trust it is the other half.</p>
+              <p class="dropcap">I kept noticing the same thing. Sports, media, agriculture, healthcare, finance: every field I was curious about ran on data. Then I started reading books that connected the pieces, and data science became the thread tying them together. It's the science of working with uncertainty.</p>
+              <p>Once I saw it that way, a world that had looked hazy started to look logical, with data quietly running underneath it. I wanted to be the person who could read that logic. That's why I study Computational Data Science with a minor in Mathematics at Penn State, graduating in May 2027.</p>
               <p class="pg-sig">S.P.</p>
               <p class="folio">4</p>
             </article>
@@ -240,7 +241,7 @@
                   <tr><td>2025</td><td><b>Prolaio</b><i>Software Eng. Intern</i></td><td>~12 → 3 min per patient</td></tr>
                   <tr><td>2026</td><td><b>Penn State Eng.</b><i>arXiv, second author</i></td><td>96% fewer vulnerabilities</td></tr>
                   <tr><td>2026</td><td><b>IBM</b><i>Platform Eng. Co-op</i></td><td>40 signals → 1 score</td></tr>
-                  <tr><td>Now</td><td><b>Nittany Data Lab</b><i>Executive board</i></td><td>Leads cricket analytics</td></tr>
+                  <tr><td>Now</td><td><b>Nittany Data Lab</b><i>Project lead</i></td><td>Leads cricket analytics</td></tr>
                 </tbody>
               </table>
               <p class="pg-more"><a href="resume.html#experience">Full record in II. Resume →</a></p>
