@@ -31,6 +31,8 @@ Put official logo files in `assets/img/logos/`. Each one can be `.svg` (best) or
 | `kardigan.svg` / `kardigan.png` | Home "Shipped at" strip and the career timeline |
 | `ndl-white.png` | Home scrolling strip (white NDL letters) |
 | `arxiv-color.svg` | Home scrolling strip (arXiv's own logo for dark backgrounds) |
+| `psu-club-cricket-white.png` | Home scrolling strip (Penn State Club Cricket, white) |
+| `ccl-white.png` | Home scrolling strip (Collegiate Cricket League, white with red ball) |
 
 Logos show in grayscale and turn to full color on hover, so dark or colored versions both work.
 
