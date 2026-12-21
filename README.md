@@ -29,7 +29,6 @@ Put official logo files in `assets/img/logos/`. Each one can be `.svg` (best) or
 | `ibm.svg` / `ibm.png` | Home "Shipped at" strip and the career timeline |
 | `prolaio.svg` / `prolaio.png` | Home "Shipped at" strip and the career timeline |
 | `kardigan.svg` / `kardigan.png` | Home "Shipped at" strip and the career timeline |
-| `reality-ai-lab.svg` / `.png` | Optional, same places |
 | `nittany-data-lab.svg` / `.png` | Optional, career timeline |
 
 Logos show in grayscale and turn to full color on hover, so dark or colored versions both work.
