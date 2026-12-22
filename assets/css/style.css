@@ -136,7 +136,7 @@ a:hover .arrow { transform: translateX(3px); }
 .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem); overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .hero h1 { margin-bottom: .35em; }
-.hero .seeking { display: inline-flex; align-items: center; gap: .6rem; margin: .25rem 0 1.75rem; font-weight: 600; color: var(--navy); font-size: .95rem; background: var(--paper); border: 1px solid var(--line); padding: .5rem .9rem; border-radius: 999px; }
+.hero .seeking { display: inline-block; margin: .25rem 0 1.75rem; font-weight: 600; color: var(--navy); font-size: .95rem; background: var(--paper); border: 1px solid var(--line); padding: .5rem .9rem; border-radius: 999px; }
 .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #1F9D55; box-shadow: 0 0 0 4px rgba(31,157,85,.15); }
 
 .crease { position: relative; aspect-ratio: 1; width: 100%; max-width: 500px; margin: 0 auto 2rem; }
@@ -228,7 +228,7 @@ a:hover .arrow { transform: translateX(3px); }
 .field-card--cricket h3 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .field-card--cricket .tag { color: #FF8A80; }
 .field-card--cricket a { color: #fff; }
-.field-card--cricket .photos { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4px; min-height: 360px; }
+.field-card--cricket .photos { display: grid; grid-template-columns: 1fr; min-height: 360px; }
 .field-card--cricket .photos img { object-position: 64% 15%; }
 .field-card--cricket .btn--light { color: var(--navy); }
 .field-card--cricket .btn--light:hover { color: #fff; }

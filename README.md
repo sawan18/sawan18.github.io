@@ -15,7 +15,7 @@ Put these in `assets/img/`. Until a photo is there, the site shows a navy placeh
 | `hero-cricket.jpg` | Not shown right now: the home wagon wheel uses `headshot-square.jpg` instead | Added (from the cricket photoshoot) |
 | `cricket-portrait.jpg` | Home "Off the field" and About cricket panel | Added |
 | `headshot.jpg` and `headshot-square.jpg` | Home (center of the wagon wheel), About, Resume and Contact | Added (professional headshot, navy suit) |
-| `cricket-action.jpg` | About cricket panel, second photo | Add an on-field action shot |
+| `cricket-action.jpg` | Not shown right now: its box was removed from the About cricket panel | Optional on-field action shot |
 | `street.jpg` | About, next to "The surprising part" | Add a street photo (landscape) |
 
 Keep each photo under about 500 KB. A quick resize at squoosh.app works.
