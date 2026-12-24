@@ -125,8 +125,8 @@
     document.body.appendChild(ring); document.body.appendChild(dot);
     html.classList.add('has-cursor');
     var mx = -100, my = -100, rx = -100, ry = -100, started = false;
-    var darkZones = '.cta, .field-card--cricket, .tile, .site-footer, .writing .spine, .contact-card--primary, .btn:not(.btn--ghost):not(.btn--light), .board, .photo, .portrait, .almanac';
-    var lightInDark = '.pg:not(.pg--cover):not(.pg--endpaper), .bookplate';   // paper pages inside the dark almanac
+    var darkZones = '.topbar, .uhero, .uband, .hw-list a, .cta, .field-card--cricket, .tile, .site-footer, .writing .spine, .contact-card--primary, .btn:not(.btn--ghost):not(.btn--light), .board, .photo, .portrait, .almanac';
+    var lightInDark = '.uhero-card, .pg:not(.pg--cover):not(.pg--endpaper), .bookplate';   // paper pages inside the dark almanac
     var clickable = 'a, button, [role="button"], label, summary, .leaf.is-next, .leaf.is-prev';
     document.addEventListener('mousemove', function (e) {
       mx = e.clientX; my = e.clientY;
@@ -195,7 +195,7 @@
   var size = function () {
     var W = stage.clientWidth, m = 'single', H;
     if (W >= 700) {
-      H = Math.max(480, Math.min(window.innerHeight - 170, 720));   // leave room for the header and the buttons
+      H = Math.max(480, Math.min(window.innerHeight - 215, 720));   // leave room for the header and the buttons
       pw = Math.floor(Math.min(W / 2 - 8, H * 0.7, 480));
       if (pw >= 340) m = 'spread';
     }
