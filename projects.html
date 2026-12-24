@@ -92,7 +92,7 @@
             <div class="card-body">
               <span class="tag">IBM co-op · Summer 2026</span>
               <h3>Client Relationship Drift Detector</h3>
-              <p>Banks lose clients gradually, long before any single number crosses a threshold. I built the scoring pipeline: 40 signals, z-scored against 26-week baselines, with a 2σ test plus an 8-week trend test. A point-in-time replay harness kept future data from leaking into past scores.</p>
+              <p>Banks lose clients gradually, long before any single number crosses a threshold. I built the scoring pipeline: 40 signals, z-scored against 26-week baselines, with a 2σ test plus an 8-week trend test. A point-in-time replay harness kept future data from leaking into past scores. It ran on 68 seeded accounts, not live client data.</p>
               <p class="shows"><b>What it shows:</b> I keep generative AI out of the math. watsonx.ai only writes the briefing, and a validator rejects any number it makes up.</p>
               <ul class="chips"><li>Python</li><li>FastAPI</li><li>watsonx.ai</li><li>watsonx.data</li><li>Helm</li><li>OpenShift</li><li>249 pytest tests</li></ul>
               <div class="links"><p class="note">Code is IBM-internal; happy to walk through the design.</p></div>
