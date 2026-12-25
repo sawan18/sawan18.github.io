@@ -36,6 +36,16 @@
   });
 
 
+  // A figure or photo that fails to load (dropped connection) -> try again twice, and once more when back online
+  document.querySelectorAll('img:not(.logo):not([data-fallback])').forEach(function (img) {
+    var src = img.getAttribute('src'), tries = 0;
+    var again = function () { img.src = src + '?retry=' + (++tries); };
+    var failed = function () { if (tries < 2) setTimeout(again, tries ? 6000 : 1500); };
+    img.addEventListener('error', failed);
+    if (img.complete && img.naturalWidth === 0 && img.loading !== 'lazy') failed();
+    window.addEventListener('online', function () { if (img.complete && img.naturalWidth === 0) again(); });
+  });
+
   // Logos: try the .svg, then the .png, then fall back to a text wordmark (or hide the slot)
   document.querySelectorAll('img.logo').forEach(function (img) {
     var fallback = function () {
