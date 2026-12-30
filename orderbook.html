@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C++ Limit Order Book | Sawan Pandita</title>
+  <meta name="claude:search" content="A project page in a computational data science student portfolio, for a C++ limit order book and market-making simulator that is still in progress. Maroon, white and slate design with a sticky contents list, a five-step architecture flow, a worked quoting example, and empty slots for graphs and benchmarks. Also called a project case study or design write-up.">
+  <meta name="description" content="A C++ limit order book and market-making simulator, in progress: price-time-priority matching, deterministic replay, and a market maker to test against informed traders.">
+  <meta name="author" content="Sawan Pandita">
+  <meta property="og:title" content="C++ Limit Order Book | Sawan Pandita">
+  <meta property="og:description" content="A C++ limit order book and market-making simulator, in progress: price-time-priority matching, deterministic replay, and a market maker to test against informed traders.">
+  <meta name="theme-color" content="#800000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Montserrat:ital,wght@0,300..800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=35d10aef">
+  <script>
+    // Page turns between chapters: going to an earlier chapter turns the page back
+    addEventListener('pagereveal', function (e) {
+      var a = window.navigation && navigation.activation, order = ['index', 'about', 'resume', 'projects', 'writing', 'contact'];
+      var at = function (h) { if (!h || !h.url) return -1; var n = new URL(h.url).pathname.split('/').pop().replace(/\.html$/, ''); return order.indexOf(n || 'index'); };
+      if (!e.viewTransition || !a || !a.from || !e.viewTransition.types) return;
+      var from = at(a.from), to = at(a.entry);
+      if (from > -1 && to > -1 && to < from) e.viewTransition.types.add('back');
+    });
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="topbar-in">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span>Menu</button>
+        <ul class="top-links">
+          <li><a href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/sawan18" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="assets/docs/Sawan_Pandita_Resume.pdf" download>Resume PDF</a></li>
+        </ul>
+        <div class="top-right"><a class="top-mail" href="mailto:sbp5882@psu.edu">sbp5882@psu.edu</a><span class="ed-li"><button class="ed-switch" type="button" aria-pressed="false" aria-label="Cricket edition" title="Read this site in plain English or in cricket terms"><span class="ed-opt ed-opt--plain" aria-hidden="true">Plain</span><span class="ed-track" aria-hidden="true"><span class="ed-ball"></span></span><span class="ed-opt ed-opt--cricket" aria-hidden="true">Cricket</span></button></span></div>
+        <a class="top-pdf" href="assets/docs/Sawan_Pandita_Resume.pdf" download>PDF <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <a class="brand" href="index.html" aria-label="Sawan Pandita, back to the home page"><svg class="crest" viewBox="0 0 60 72" aria-hidden="true"><path d="M3 3h54v34c0 17-12 26-27 32C15 63 3 54 3 37z" fill="#800000"/><path d="M7 7h46v30c0 14.500-10 22.500-23 28C17 59.500 7 51.500 7 37z" fill="none" stroke="#fff" stroke-width="1.300"/><path d="M7 26h46" stroke="#fff" stroke-width="1.300"/><path d="M30 13c-4-2.600-9-2.800-13-1.600v9.600c4-1 9-.8 13 1.600 4-2.400 9-2.600 13-1.600v-9.600c-4-1.200-9-1-13 1.600zm0 0v9.600" fill="none" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/><circle cx="30" cy="43" r="12" fill="#fff"/><path d="M24.500 33.500c4 5 4 14 0 19M35.500 33.500c-4 5-4 14 0 19" fill="none" stroke="#800000" stroke-width="1.700" stroke-dasharray="2.200 1.800"/></svg><span><small>Sawan</small>Pandita</span></a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="m-only"><a href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li class="m-only ed-li"><button class="ed-switch" type="button" aria-pressed="false" aria-label="Cricket edition" title="Read this site in plain English or in cricket terms"><span class="ed-opt ed-opt--plain" aria-hidden="true">Plain</span><span class="ed-track" aria-hidden="true"><span class="ed-ball"></span></span><span class="ed-opt ed-opt--cricket" aria-hidden="true">Cricket</span></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="uhero uhero--plain uhero--long">
+      <div class="uhero-media"><img class="uhero-wheel" src="assets/img/wagon-wheel-line.svg" alt="" aria-hidden="true"></div>
+      <div class="uhero-in">
+        <div class="uhero-title"><h1>C++ Limit Order Book + Market-Making Simulator</h1></div>
+        <div class="uhero-card">
+          <span class="tag">Personal project · In progress</span>
+          <h2>The systems behind a <em>trade.</em></h2>
+          <p class="lead">I'm building the core systems behind electronic trading: an order book that matches trades correctly, and a market maker that has to survive adverse selection and inventory risk.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="uband" aria-label="Project links">
+      <a href="projects.html#orderbook">All projects</a>
+      <!-- PLACEHOLDER: when the repo is public, add href="..." and remove role and aria-disabled -->
+      <a role="link" aria-disabled="true">GitHub: coming soon</a>
+      <!-- PLACEHOLDER: README or demo link, same steps -->
+      <a role="link" aria-disabled="true">README: coming soon</a>
+    </nav>
+
+    <section class="section">
+      <div class="container resume">
+        <aside class="resume-toc" aria-label="On this page">
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#market-making">Market-making logic</a></li>
+            <li><a href="#results">Simulation results</a></li>
+            <li><a href="#engineering">Engineering</a></li>
+            <li><a href="#learning">What I want to learn</a></li>
+            <li><a href="#future">Future improvements</a></li>
+          </ol>
+          <ul class="chips"><li>C++</li><li>Trading Systems</li><li>Market Microstructure</li><li>Matching Engine</li><li>Market Making</li><li>Simulation</li><li>Benchmarking</li></ul>
+        </aside>
+
+        <div class="project">
+          <p class="build-note"><b>Still being built.</b> This page describes the design. There are no results yet, so every graph and benchmark below is an empty slot that I'll fill with measured output.</p>
+
+          <section class="r-section" id="overview">
+            <h2>Overview</h2>
+            <p>Most electronic exchanges run on a <b>limit order book</b>: a list of everyone willing to buy or sell, sorted by price and then by who got there first. This project has two halves. The first is a matching engine that runs that book. The second is a simulated <b>market maker</b>, a trader who always offers to both buy and sell and tries to earn the small gap between the two prices.</p>
+            <p>That gap isn't free money. Some traders know where the price is heading, and they trade with the market maker just before it moves. That is <b>adverse selection</b>. The market maker also ends up holding shares it didn't choose to hold, which is <b>inventory risk</b>. The simulator is there to measure both.</p>
+            <h3>Why I'm building it</h3>
+            <p>I've handled market data from the outside, in a <a href="projects.html#marketdata">pipeline that streamed about 500 symbols</a>. This project goes inside the exchange. I chose C++ because an order book has to be fast and exactly right at the same time, and C++ leaves the memory layout and data structures up to me.</p>
+            <p>It is a simulation for studying how markets and trading systems work. It isn't a trading strategy, and it uses no real money.</p>
+          </section>
+
+          <section class="r-section" id="architecture">
+            <h2>Architecture</h2>
+            <ol class="flow" aria-label="How an order moves through the system">
+              <li><b>Order events</b><span>Noise traders, informed traders or a recorded stream</span></li>
+              <li><b>Matching engine</b><span>Runs the order book by price, then time</span></li>
+              <li><b>Trades</b><span>Fills, plus the updated best bid and ask</span></li>
+              <li><b>Market maker</b><span>Reprices its bid and ask</span></li>
+              <li><b>PnL and risk</b><span>Tracks profit, loss, inventory and limits</span></li>
+              <li class="flow-back"><span>New quotes and cancels go back to the engine</span></li>
+            </ol>
+            <dl class="skills">
+              <div><dt>Order book</dt><dd>Tracks the best bid, best ask, spread and depth. Prices are whole numbers of ticks, not decimals, so two equal prices always compare as equal.</dd></div>
+              <div><dt>Matching engine</dt><dd>Handles limit orders, market orders, cancels and partial fills. The best price trades first; at the same price, the earliest order trades first.</dd></div>
+              <div><dt>Event replay</dt><dd>Reads a synthetic or recorded stream of orders. The same input must always give the same trades and the same final book, so any bug can be replayed exactly.</dd></div>
+              <div><dt>Market maker</dt><dd>Quotes both sides around the mid-price, and adjusts for volatility and for how much it is holding.</dd></div>
+              <div><dt>Trader simulation</dt><dd>Noise traders trade at random. Informed traders know where the price is going. The mix between them is a setting I can change.</dd></div>
+              <div><dt>Risk controls</dt><dd>A maximum inventory, and a kill switch that pulls every quote when the price jumps.</dd></div>
+            </dl>
+            <!-- PLACEHOLDER: replace the whole slot-plot div with <img src="assets/img/orderbook/depth.png" alt="..." width="" height=""> -->
+            <figure class="slot slot--wide">
+              <div class="slot-plot"><i class="slot-y">Shares waiting</i><b>Graph coming</b><i class="slot-x">Price in ticks, bids on the left, asks on the right</i></div>
+              <figcaption><b>Order book depth.</b> How much is waiting to trade at each price, taken from an actual replay.</figcaption>
+            </figure>
+          </section>
+
+          <section class="r-section" id="market-making">
+            <h2>Market-making logic</h2>
+            <p>The market maker starts from the mid-price, halfway between the best bid and the best ask. Two things move its quotes from there.</p>
+            <ul>
+              <li><b>Volatility widens the spread.</b> When prices move faster, each trade is riskier, so the bid and the ask both step away from the mid.</li>
+              <li><b>Inventory shifts both quotes.</b> Holding too much moves both prices down, which makes selling more likely. Being short moves both up, which makes buying more likely.</li>
+            </ul>
+            <p class="rule"><span>bid = mid − half-spread − skew</span><span>ask = mid + half-spread − skew</span></p>
+            <p class="small" id="example-note"><b>Worked example, not simulation output.</b> Mid 10,000 ticks, half-spread 4 ticks, and a skew of 1 tick for every 100 shares held.</p>
+            <div class="doc-table"><table aria-describedby="example-note">
+              <thead><tr><th scope="col">Inventory</th><th scope="col">Skew</th><th scope="col">Bid</th><th scope="col">Ask</th><th scope="col">Effect</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Flat (0 shares)</th><td>0</td><td>9,996</td><td>10,004</td><td>Even on both sides</td></tr>
+                <tr><th scope="row">Long 300 shares</th><td>+3</td><td>9,993</td><td>10,001</td><td>More likely to sell</td></tr>
+                <tr><th scope="row">Short 300 shares</th><td>−3</td><td>9,999</td><td>10,007</td><td>More likely to buy</td></tr>
+              </tbody>
+            </table></div>
+            <p>Two limits override the formula. At maximum inventory, the market maker stops quoting the side that would add to its position. If the price jumps suddenly, the kill switch pulls all of its quotes.</p>
+          </section>
+
+          <section class="r-section" id="results">
+            <h2>Simulation results</h2>
+            <p>The main question is how wide the spread has to be for the market maker to break even as more of the traders are informed. I'll split its profit and loss into parts, so the answer shows why it won or lost:</p>
+            <p class="rule"><span>final PnL = spread capture − adverse selection losses ± inventory gains or losses</span></p>
+            <!-- PLACEHOLDERS: replace each slot-plot div with an <img> once the simulator has produced the graph -->
+            <div class="slots">
+              <figure class="slot">
+                <div class="slot-plot"><i class="slot-y">Final PnL</i><b>Graph coming</b><i class="slot-x">Informed traders (%)</i></div>
+                <figcaption><b>Informed traders vs. PnL.</b> Where does the market maker stop breaking even?</figcaption>
+              </figure>
+              <figure class="slot">
+                <div class="slot-plot"><i class="slot-y">Fill rate</i><b>Graph coming</b><i class="slot-x">Quoted spread (ticks)</i></div>
+                <figcaption><b>Spread vs. fill rate.</b> A wider spread earns more per trade. How many trades does it cost?</figcaption>
+              </figure>
+              <figure class="slot">
+                <div class="slot-plot"><i class="slot-y">Shares held</i><b>Graph coming</b><i class="slot-x">Time</i></div>
+                <figcaption><b>Inventory over time.</b> Does the skew pull the position back toward zero?</figcaption>
+              </figure>
+              <figure class="slot">
+                <div class="slot-plot"><i class="slot-y">PnL</i><b>Graph coming</b><i class="slot-x">Spread, adverse selection, inventory, final</i></div>
+                <figcaption><b>PnL decomposition.</b> Which part makes the money, and which part loses it?</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="r-section" id="engineering">
+            <h2>Engineering</h2>
+            <h3>Data structures</h3>
+            <p>These are the main options I'm weighing. The benchmarks will decide between them.</p>
+            <div class="doc-table"><table>
+              <thead><tr><th scope="col">Job</th><th scope="col">Options</th><th scope="col">Tradeoff</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Find a price level</th><td>Sorted map, or an array indexed by tick</td><td>The map handles any price in O(log n). The array is O(1) but needs a fixed price range.</td></tr>
+                <tr><th scope="row">Keep time order within a level</th><td>Linked list, or a contiguous queue</td><td>The list removes any order in O(1). The queue is easier on the CPU cache, but cancels leave gaps to manage.</td></tr>
+                <tr><th scope="row">Cancel by order ID</th><td>Hash map from ID to the order's place in the book</td><td>Average O(1) lookup, for extra memory and one more structure to keep in sync.</td></tr>
+              </tbody>
+            </table></div>
+            <h3>Tests and invariants</h3>
+            <ul>
+              <li><b>Unit tests</b> for matching, cancels, partial fills and price-time priority.</li>
+              <li><b>The book is never crossed.</b> Once matching finishes, the best bid is always below the best ask.</li>
+              <li><b>Quantities are conserved.</b> Every share in an order is either filled, cancelled or still waiting.</li>
+              <li><b>Quantities never go negative.</b></li>
+            </ul>
+            <h3>Benchmarks</h3>
+            <!-- PLACEHOLDER: replace each "Not measured yet" with the real number, and fill in the test setup -->
+            <div class="doc-table doc-table--fit"><table>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Throughput (orders per second)</th><td class="pending">Not measured yet</td></tr>
+                <tr><th scope="row">Median latency per operation (p50)</th><td class="pending">Not measured yet</td></tr>
+                <tr><th scope="row">99th-percentile latency per operation (p99)</th><td class="pending">Not measured yet</td></tr>
+                <tr><th scope="row">Test setup (CPU, compiler, flags)</th><td class="pending">To be added with the results</td></tr>
+              </tbody>
+            </table></div>
+          </section>
+
+          <section class="r-section" id="learning">
+            <h2>What I want to learn</h2>
+            <p>I'll replace these questions with answers once the project is finished.</p>
+            <ul>
+              <li><b>Adverse selection:</b> how few informed traders does it take to wipe out the spread?</li>
+              <li><b>Inventory risk:</b> how hard should the quotes lean before the market maker gives away too much?</li>
+              <li><b>Determinism:</b> what has to be controlled, from random seeds to event order, for a replay to match exactly?</li>
+              <li><b>Latency:</b> where does the time go, and how much of it is waiting on memory?</li>
+              <li><b>Real systems:</b> what would break first on a real exchange?</li>
+            </ul>
+          </section>
+
+          <section class="r-section" id="future">
+            <h2>Future improvements</h2>
+            <p>These are outside the first version, and a real trading system would need them:</p>
+            <ul>
+              <li><b>Concurrency:</b> taking in orders and matching them on separate threads.</li>
+              <li><b>Networking:</b> a feed handler that reads market data from a live connection.</li>
+              <li><b>Persistence:</b> an event log, so the book can recover after a crash.</li>
+              <li><b>Self-trade prevention:</b> stopping a trader's own buy and sell orders from matching each other.</li>
+              <li><b>Real market data:</b> replaying recorded exchange data instead of simulated orders.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+    <nav class="page-turn" aria-label="Chapters">
+      <div class="container page-turn-row">
+        <a class="pt pt--prev" href="projects.html#orderbook"><span class="pt-k"><span aria-hidden="true">←</span> Back to</span><span class="pt-t">III. <i>Projects</i></span></a>
+        <p class="pt-folio">From Chapter III</p>
+        <a class="pt pt--next" href="writing.html"><span class="pt-k">Turn the page <span aria-hidden="true">→</span></span><span class="pt-t">IV. <i>Writing</i></span></a>
+      </div>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Sawan Pandita</h2>
+          <p>ML engineer from Chicago, IL · Computational Data Science with a Mathematics minor, Penn State '27. I build models, explain them, and play cricket in between.</p>
+          <p><a href="mailto:sbp5882@psu.edu">sbp5882@psu.edu</a></p>
+        </div>
+        <div>
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="writing.html">Writing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Elsewhere</h3>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/sawanpandita" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/sawan18" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.instagram.com/pennstatecricket/" target="_blank" rel="noopener">Penn State Cricket on Instagram ↗</a></li>
+            <li><a href="https://boxd.it/elJsX" target="_blank" rel="noopener">Letterboxd ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="credits">Image credits: photos are from Sawan Pandita's own collection unless captioned otherwise. The wagon-wheel banner and number tiles were made in code for this site; project numbers come from each project's own results. Typefaces: EB Garamond and Montserrat (Google Fonts). Layout inspired by <a href="https://www.uchicago.edu/" target="_blank" rel="noopener">uchicago.edu</a>; this site is not affiliated with the University of Chicago.</p>
+        <p>© <span id="year">2026</span> Sawan Pandita · <a href="#top">Back to top ↑</a></p>
+      </div>
+    </div>
+  </footer>
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  <script src="assets/js/main.js?v=7adf8419"></script>
+</body>
+</html>

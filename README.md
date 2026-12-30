@@ -4,7 +4,14 @@ Plain HTML, CSS and a little JavaScript. No build step: open `index.html` in a b
 
 ## After changing the CSS or JavaScript
 
-Every page loads `style.css?v=...` and `main.js?v=...`. When you change one of those files, change its `v` value on all six pages. Otherwise returning visitors can get the new page with an old saved stylesheet.
+Every page loads `style.css?v=...` and `main.js?v=...`. When you change one of those files, change its `v` value on all seven pages. Otherwise returning visitors can get the new page with an old saved stylesheet.
+
+## Finish the order book project page
+
+`orderbook.html` describes a project that is still being built. Search the file for `PLACEHOLDER` to find each spot that needs a real GitHub link, README link, graph or benchmark number. Then:
+
+- Remove the "Still being built" note, and turn "What I want to learn" into what you learned.
+- Update its card in `projects.html` (the status, the text and the GitHub link).
 
 ## Add your photos (exact file names)
 

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Montserrat:ital,wght@0,300..800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=d74c2851">
+  <link rel="stylesheet" href="assets/css/style.css?v=35d10aef">
   <script>
     // Page turns between chapters: going to an earlier chapter turns the page back
     addEventListener('pagereveal', function (e) {
@@ -84,7 +84,7 @@
           <button type="button" data-filter="lead" aria-pressed="false">Leadership</button>
           <button type="button" data-filter="progress" aria-pressed="false">In progress</button>
         </div>
-        <p id="filter-status" class="small muted" aria-live="polite" style="margin-top:-1rem;margin-bottom:1.5rem">Showing 10 projects</p>
+        <p id="filter-status" class="small muted" aria-live="polite" style="margin-top:-1rem;margin-bottom:1.5rem">Showing 11 projects</p>
 
         <div class="cards">
           <article class="card" id="drift" data-cat="ml eng">
@@ -123,8 +123,21 @@
             </div>
           </article>
 
+          <article class="card" id="orderbook" data-cat="eng progress">
+            <div class="tile"><div class="big">Bid × Ask</div><div class="cap">a matching engine and the market maker that trades on it</div></div>
+            <div class="card-body">
+              <span class="tag">Personal project · In progress</span>
+              <h3>C++ Limit Order Book + Market-Making Simulator</h3>
+              <p>I'm building a C++ matching engine with price-time priority and deterministic replay, then an inventory-aware market maker to test against noise and informed traders. Benchmarks and results will follow once it runs.</p>
+              <p class="shows"><b>What it will show:</b> Systems code that is fast and correct, with the tests and benchmarks to back it up.</p>
+              <ul class="chips"><li>C++</li><li>Trading Systems</li><li>Market Microstructure</li><li>Simulation</li></ul>
+              <!-- PLACEHOLDER: when the repo is public, add href="..." to the GitHub link and remove role and aria-disabled -->
+              <div class="links"><a class="btn btn--small" href="orderbook.html">See the design →</a><a class="btn btn--small" role="link" aria-disabled="true">GitHub: coming soon</a></div>
+            </div>
+          </article>
+
           <article class="card" id="fingerprint" data-cat="ml research">
-            <div class="tile"><div class="big">CNN vs. BiLSTM</div><div class="cap">trained on LMSYS-Chat-1M</div></div>
+            <div class="tile tile--red"><div class="big">CNN vs. BiLSTM</div><div class="cap">trained on LMSYS-Chat-1M</div></div>
             <div class="card-body">
               <span class="tag">Team project · Fall 2026</span>
               <h3>LLM Fingerprinting</h3>
@@ -135,7 +148,7 @@
           </article>
 
           <article class="card" id="wallet" data-cat="ml eng">
-            <div class="tile tile--red"><div class="big">42</div><div class="cap">REST endpoints, built for a hackathon</div></div>
+            <div class="tile tile--blue"><div class="big">42</div><div class="cap">REST endpoints, built for a hackathon</div></div>
             <div class="card-body">
               <span class="tag">IBM Bob-A-Thon · Summer 2026</span>
               <h3>Bob's Your Wallet</h3>
@@ -146,7 +159,7 @@
           </article>
 
           <article class="card" id="bobmonet" data-cat="ml eng">
-            <div class="tile tile--blue"><div class="big">16</div><div class="cap">checks before the agent writes any code</div></div>
+            <div class="tile"><div class="big">16</div><div class="cap">checks before the agent writes any code</div></div>
             <div class="card-body">
               <span class="tag">IBM · Summer 2026</span>
               <h3>Bob Monet</h3>
@@ -157,7 +170,7 @@
           </article>
 
           <article class="card" id="marketdata" data-cat="eng research">
-            <div class="tile"><div class="big">5,000+/s</div><div class="cap">market-data updates at under 200 ms</div></div>
+            <div class="tile tile--red"><div class="big">5,000+/s</div><div class="cap">market-data updates at under 200 ms</div></div>
             <div class="card-body">
               <span class="tag">Research prototype · 2024</span>
               <h3>Real-time financial data pipeline</h3>
@@ -168,7 +181,7 @@
           </article>
 
           <article class="card" id="cinema" data-cat="ml eng">
-            <div class="tile tile--red"><div class="big">Agents × Film</div><div class="cap">IBM track, Google Cloud × IBM hackathon</div></div>
+            <div class="tile tile--blue"><div class="big">Agents × Film</div><div class="cap">IBM track, Google Cloud × IBM hackathon</div></div>
             <div class="card-body">
               <span class="tag">Hackathon · Google Cloud × IBM</span>
               <h3>Agentic Cinema</h3>
@@ -179,7 +192,7 @@
           </article>
 
           <article class="card" id="cricketdata" data-cat="ml progress lead">
-            <div class="tile tile--blue"><div class="big">Cricket × Data</div><div class="cap">Nittany Data Labs × Penn State Cricket</div></div>
+            <div class="tile"><div class="big">Cricket × Data</div><div class="cap">Nittany Data Labs × Penn State Cricket</div></div>
             <div class="card-body">
               <span class="tag">Project lead · Nittany Data Labs · Starts January 2027</span>
               <h3>Penn State Cricket analytics</h3>
@@ -190,7 +203,7 @@
           </article>
 
           <article class="card" id="busfare" data-cat="ml progress">
-            <div class="tile"><div class="big">Buy now or wait?</div><div class="cap">State College ↔ Chicago bus fares</div></div>
+            <div class="tile tile--red"><div class="big">Buy now or wait?</div><div class="cap">State College ↔ Chicago bus fares</div></div>
             <div class="card-body">
               <span class="tag">Personal project · In progress</span>
               <h3>Bus Price Optimizer</h3>
