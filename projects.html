@@ -84,7 +84,7 @@
           <button type="button" data-filter="lead" aria-pressed="false">Leadership</button>
           <button type="button" data-filter="progress" aria-pressed="false">In progress</button>
         </div>
-        <p id="filter-status" class="small muted" aria-live="polite" style="margin-top:-1rem;margin-bottom:1.5rem">Showing 9 projects</p>
+        <p id="filter-status" class="small muted" aria-live="polite" style="margin-top:-1rem;margin-bottom:1.5rem">Showing 10 projects</p>
 
         <div class="cards">
           <article class="card" id="drift" data-cat="ml eng">
@@ -93,7 +93,7 @@
               <span class="tag">IBM co-op · Summer 2026</span>
               <h3>Client Relationship Drift Detector</h3>
               <p>Banks lose clients gradually, long before any single number crosses a threshold. I built the scoring pipeline: 40 signals, z-scored against 26-week baselines, with a 2σ test plus an 8-week trend test. A point-in-time replay harness kept future data from leaking into past scores. It ran on 68 seeded accounts, not live client data.</p>
-              <p class="shows"><b>What it shows:</b> I keep generative AI out of the math. watsonx.ai only writes the briefing, and a validator rejects any number it makes up.</p>
+              <p class="shows"><b>What it shows:</b> I keep generative AI out of the math. watsonx.ai only writes the briefing, and a checker rejects figures that don't match the source data within 5%.</p>
               <ul class="chips"><li>Python</li><li>FastAPI</li><li>watsonx.ai</li><li>watsonx.data</li><li>Helm</li><li>OpenShift</li><li>249 pytest tests</li></ul>
               <div class="links"><p class="note">Code is IBM-internal; happy to walk through the design.</p></div>
             </div>
@@ -145,8 +145,19 @@
             </div>
           </article>
 
+          <article class="card" id="bobmonet" data-cat="ml eng">
+            <div class="tile tile--blue"><div class="big">16</div><div class="cap">checks before the agent writes any code</div></div>
+            <div class="card-body">
+              <span class="tag">IBM · Summer 2026</span>
+              <h3>Bob Monet</h3>
+              <p>An MCP server that gives an AI coding assistant, IBM Bob, live context from a running React app. In its agent mode, the assistant must work through a 16-point verification checklist before it writes code.</p>
+              <p class="shows"><b>What it shows:</b> I build tools that make AI assistants check first and code second.</p>
+              <ul class="chips"><li>TypeScript</li><li>Node.js</li><li>MCP</li><li>React</li></ul>
+            </div>
+          </article>
+
           <article class="card" id="marketdata" data-cat="eng research">
-            <div class="tile tile--blue"><div class="big">5,000+/s</div><div class="cap">market-data updates at under 200 ms</div></div>
+            <div class="tile"><div class="big">5,000+/s</div><div class="cap">market-data updates at under 200 ms</div></div>
             <div class="card-body">
               <span class="tag">Research prototype · 2024</span>
               <h3>Real-time financial data pipeline</h3>
@@ -157,7 +168,7 @@
           </article>
 
           <article class="card" id="cinema" data-cat="ml eng">
-            <div class="tile"><div class="big">Agents × Film</div><div class="cap">IBM track, Google Cloud × IBM hackathon</div></div>
+            <div class="tile tile--red"><div class="big">Agents × Film</div><div class="cap">IBM track, Google Cloud × IBM hackathon</div></div>
             <div class="card-body">
               <span class="tag">Hackathon · Google Cloud × IBM</span>
               <h3>Agentic Cinema</h3>
@@ -168,9 +179,9 @@
           </article>
 
           <article class="card" id="cricketdata" data-cat="ml progress lead">
-            <div class="tile tile--red"><div class="big">Cricket × Data</div><div class="cap">Nittany Data Labs × Penn State Cricket</div></div>
+            <div class="tile tile--blue"><div class="big">Cricket × Data</div><div class="cap">Nittany Data Labs × Penn State Cricket</div></div>
             <div class="card-body">
-              <span class="tag">Project lead · Nittany Data Labs · In progress</span>
+              <span class="tag">Project lead · Nittany Data Labs · Starts January 2027</span>
               <h3>Penn State Cricket analytics</h3>
               <p>Every Penn State Cricket match is logged on CricClubs. Through Nittany Data Labs, I'm leading the partnership that turns that match data into machine learning and analytics for the team. I bring together NDL's data scientists and the club's players, and it's one of several NDL projects I lead.</p>
               <p class="shows"><b>What it shows:</b> Cross-functional leadership. I sit on both sides of the table, as a player and as the project lead.</p>
@@ -179,7 +190,7 @@
           </article>
 
           <article class="card" id="busfare" data-cat="ml progress">
-            <div class="tile tile--blue"><div class="big">Buy now or wait?</div><div class="cap">State College ↔ Chicago bus fares</div></div>
+            <div class="tile"><div class="big">Buy now or wait?</div><div class="cap">State College ↔ Chicago bus fares</div></div>
             <div class="card-body">
               <span class="tag">Personal project · In progress</span>
               <h3>Bus Price Optimizer</h3>

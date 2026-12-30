@@ -101,7 +101,7 @@
           <section class="r-section" id="skills">
             <h2>Skills</h2>
             <dl class="skills">
-              <div><dt>Languages</dt><dd>C++, Python, Java, Kotlin, SQL, TypeScript/JavaScript, Scala, Go, R</dd></div>
+              <div><dt>Languages</dt><dd>Python, Java, C++, SQL, R, TypeScript, JavaScript, Kotlin</dd></div>
               <div><dt>ML &amp; AI</dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, LangChain, RAG, BERT, LLM fine-tuning, conformal prediction, IBM watsonx, Vertex AI</dd></div>
               <div><dt>Statistics</dt><dd>Uncertainty quantification, drift detection, z-score baselining, OLS trend testing, point-in-time backtesting</dd></div>
               <div><dt>Data</dt><dd>Spark/PySpark, Pandas, NumPy, Presto, Apache Iceberg, PostgreSQL, Redis, Kafka</dd></div>
@@ -118,7 +118,7 @@
               <ul>
                 <li>Deployed an ML client-health scoring platform to Red Hat OpenShift (Docker, Helm, GitHub Actions) that flags gradual client disengagement single thresholds miss, scoring 40 behavioral signals against 26-week rolling baselines, backed by 249 pytest tests.</li>
                 <li>Eliminated lookahead leakage with a point-in-time replay harness, backfilling 12 weeks of leakage-free score history across 68 seeded accounts and 282,880 signal rows.</li>
-                <li>Kept generated text out of the scoring path: confined IBM watsonx.ai (Granite) to briefing narration across 6 prompt templates, with a validator that rejects any figure absent from source data and falls back to deterministic briefings.</li>
+                <li>Kept generated text out of the scoring path: confined IBM watsonx.ai (Granite) to briefing narration across 6 prompt templates, with a checker that rejects generated figures not matching source data within 5% and falls back to deterministic briefings.</li>
                 <li>Built it to drop into unseen customer environments by selecting data (SQLite or watsonx.data on Iceberg/Presto), CRM (Dynamics 365 via OData v4 and OAuth2) and orchestration layers at startup.</li>
               </ul>
               <p class="r-links"><a href="projects.html#drift">Project write-up →</a></p>
@@ -127,7 +127,7 @@
               <div class="r-head"><h3>Prolaio, a Kardigan company</h3><span class="when">Jun – Aug 2025</span></div>
               <p class="r-sub">Software Engineering Intern · Chicago, IL</p>
               <ul>
-                <li>Cut patient data-entry time an estimated 70% (about 12 minutes to 3 per patient) by replacing paper intake forms with a self-serve platform (Flask, React + TypeScript, GCP) used by hospitals in Cook County and Naperville.</li>
+                <li>Cut patient data-entry time an estimated 70% (about 12 minutes to 3 per patient) by replacing paper intake forms with a self-serve platform (Flask, React + TypeScript, GCP).</li>
                 <li>Streamed real-time data changes downstream with a Kotlin + Avro Kafka sink using idempotent producers.</li>
                 <li>Automated GitLab CI/CD merge-request generation (est. 40% shorter change lead time) and built a Kotlin pixel-diff tool for visual regression review.</li>
               </ul>
@@ -162,6 +162,12 @@
               <p class="r-links"><a href="projects.html#wallet">Write-up →</a></p>
             </div>
             <div class="r-item">
+              <div class="r-head"><h3>Bob Monet (IBM)</h3><span class="when">Summer 2026</span></div>
+              <p class="r-sub">TypeScript, Node.js, Model Context Protocol (MCP)</p>
+              <ul><li>Built an MCP server that gives an AI coding assistant (IBM Bob) live context from a running React app, and an agent mode that must work through a 16-point verification checklist before it writes code.</li></ul>
+              <p class="r-links"><a href="projects.html#bobmonet">Write-up →</a></p>
+            </div>
+            <div class="r-item">
               <div class="r-head"><h3>Real-Time Financial API Integration</h3><span class="when">Aug – Dec 2024</span></div>
               <p class="r-sub">Research prototype with Dr. Kaamran Raahemifar (Penn State IST) · WebSockets, Redis, Python, GCP</p>
               <ul><li>Sustained 5,000+ market-data updates per second at peak with sub-200 ms latency across about 500 symbols, with reconnection in under 5 seconds.</li></ul>
@@ -190,7 +196,7 @@
             <h2>Leadership &amp; activities</h2>
             <div class="r-item">
               <div class="r-head"><h3>Nittany Data Labs</h3><span class="when">Project lead</span></div>
-              <p class="r-sub">Lead cross-functional data projects, including the Penn State Cricket analytics partnership; work with student teams on partner-company projects and mentor them.</p>
+              <p class="r-sub">Lead cross-functional data projects, including the Penn State Cricket analytics partnership from January 2027; work with student teams on partner-company projects and mentor them.</p>
               <p class="r-links"><a href="projects.html#cricketdata">Cricket analytics project →</a></p>
             </div>
             <div class="r-item">
